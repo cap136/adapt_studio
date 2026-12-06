@@ -159,7 +159,23 @@ mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
 .ds-M .d-ic{font-size:70px}.ds-M .d-ic img{height:96px;width:96px}.ds-M .d-txt{font-size:22px}
 .ds-L .d-ic{font-size:110px}.ds-L .d-ic img{height:150px;width:150px}.ds-L .d-txt{font-size:30px}
 .d-txt{font-weight:700;line-height:1.2}
-.d-num{position:absolute;top:.3em;left:.45em;font-size:1em;background:#333;color:#fff;border-radius:50%;width:1.6em;height:1.6em;display:flex;align-items:center;justify-content:center}
+.d-num{position:absolute;top:.3em;left:.45em;font-size:1em;display:flex}
+.nb{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;font-weight:700;line-height:1;flex:none}
+.nb.circ{background:var(--nc,#333);color:#fff;border-radius:50%}
+.nb.outl{border:2.5px solid var(--nc,#333);color:var(--nc,#333);border-radius:50%}
+.nb.sq{border:2.5px solid var(--nc,#333);color:var(--nc,#333);border-radius:6px}
+.nb.big{font-size:1.3em;color:var(--nc,#333)}
+.q .nb.circ,.q .nb.outl,.q .nb.sq{font-size:.85em;align-self:center}
+.nv{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.1;margin:0 .1em}
+.nvis{display:grid;grid-template-columns:repeat(5,auto);gap:.1em;margin-top:.15em}
+.nvis i{width:.42em;height:.42em;border-radius:50%;background:#333;display:block}
+.tfs{display:flex;flex-direction:column;gap:.15em;margin-top:.15em}
+.tf{display:grid;grid-template-columns:repeat(5,.55em);border:1.5px solid #333}
+.tf i{width:.55em;height:.55em;outline:.5px solid #333;display:flex;align-items:center;justify-content:center}
+.tf i.f::after{content:'';width:.36em;height:.36em;border-radius:50%;background:#333}
+.tl{display:flex;gap:.3em;margin-top:.15em}.tg{position:relative;display:flex;gap:.14em;padding:0 .05em}
+.tg i{width:.1em;height:.9em;background:#333;display:block}
+.tg.five::after{content:'';position:absolute;left:-.15em;right:-.15em;top:42%;height:.11em;background:#333;transform:rotate(-28deg)}
 .d-bx{position:absolute;top:.4em;right:.4em;margin:0;width:1.2em;height:1.2em}
 .d-list{display:flex;flex-direction:column;gap:.6em}
 .d-list .d-step{flex-direction:row;justify-content:flex-start;gap:1em;padding:.5em 1.2em .5em 2.6em;text-align:left}
@@ -362,12 +378,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const clone=o=>JSON.parse(JSON.stringify(o));
 
-const ADAPT_OPTS={answerCue:'none',sortColor:'header',letterHint:'first',autoHL:false,size:'M',perPage:0,response:'write',space:'M',maxChoices:0,spacing:'normal',font:'atkinson',overlay:'none',highlight:'',dirIcons:true,repeatDirs:true,wordBank:true,numbers:true,boxes:true,checks:false,nameLine:true,breakCard:false};
-const DIR_OPTS={layout:'list',size:'M',textPos:'below',font:'atkinson',numbers:true,checks:true};
+const ADAPT_OPTS={numStyle:'plain',numSupport:'none',answerCue:'none',sortColor:'header',letterHint:'first',autoHL:false,size:'M',perPage:0,response:'write',space:'M',maxChoices:0,spacing:'normal',font:'atkinson',overlay:'none',highlight:'',dirIcons:true,repeatDirs:true,wordBank:true,numbers:true,boxes:true,checks:false,nameLine:true,breakCard:false};
+const DIR_OPTS={numStyle:'circle',layout:'list',size:'M',textPos:'below',font:'atkinson',numbers:true,checks:true};
 const FONTS=[['atkinson','Clear'],['lexend','Lexend'],['comic','Comic'],['andika','Print a']];
 const ADAPT_UI=[
  ['size','Text size','seg',[['S','Small'],['M','Medium'],['L','Large'],['XL','X-Large']]],
  ['perPage','Items per page','seg',[[0,'All'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[6,'6']]],
+ ['numStyle','Item numbers look like','seg',[['plain','1.'],['big','Big 1'],['circle','● Circle'],['outline','○ Outline'],['square','□ Square'],['letter','A.'],['none','None']]],
+ ['numSupport','Numbers in problems (0–20) show','seg',[['none','Numeral only'],['dots','Dots'],['tenframe','Ten frame'],['tally','Tally marks']]],
  ['response','Answer by','seg',[['write','Write'],['circle','Circle'],['check','Check box'],['point','Point / touch'],['trace','Trace'],['letters','Letter boxes']]],
  ['answerCue','Answer cue','seg',[['none','None'],['dot','Small dot'],['highlight','Highlight answer']]],
  ['sortColor','Sorting colors','seg',[['full','Words match group'],['dot','Color dot'],['header','Groups only'],['off','No color']]],
@@ -403,6 +421,7 @@ const CARDS={
  rWrite:['Write the answer','',{response:'write'}],
  spL:['Large answer space','',{space:'L'}],spM:['Medium answer space','',{space:'M'}],
  bank:['Word bank','',{wordBank:true}],noBank:['No word bank','',{wordBank:false}],
+ nDots:['Numbers with dots','Dots under each number for counting (R, 1:1 correspondence).',{numSupport:'dots'}],nTen:['Numbers with ten frames','Ten frames under each number.',{numSupport:'tenframe'}],nNone:['Numerals only','',{numSupport:'none'}],
  auto:['Auto-highlight key words','Highlights wh- words, more/less, same/different and group names.',{autoHL:true}],
  icons:['Picture directions on every page','',{dirIcons:true,repeatDirs:true}],
  wide:['Wide spacing','',{spacing:'wide'}],
@@ -417,7 +436,7 @@ const ABLLS_MENU={
  G:['Labeling','naming pictures, actions, features',[['xl','pp2','f2','cueHi','rCircle','bank'],['lg','pp3','f3','cueDot','rL2','bank'],['md','ppAll','cueNone','rWrite','noBank']]],
  H:['Intraverbal','fill-ins, wh- questions, categories',[['lg','pp2','f2','cueHi','rCircle','auto','bank','sFull'],['lg','pp3','f3','cueDot','rCircle','auto','bank','sDot'],['md','ppAll','cueNone','rWrite','auto','noBank','sOff']]],
  Q:['Reading','letters, sight words, comprehension',[['xl','wide','pp1','f2','cueHi','rPoint','auto'],['lg','wide','pp3','f3','cueDot','rCircle','auto','bank'],['md','ppAll','f4','cueNone','rWrite']]],
- R:['Math','counting, numbers, adding, money, time',[['xl','pp1','f2','cueHi','rPoint','boxes','icons'],['lg','pp3','f3','cueDot','rCircle','boxes','auto'],['md','ppAll','fAll','cueNone','rWrite']]],
+ R:['Math','counting, numbers, adding, money, time',[['xl','pp1','f2','cueHi','rPoint','boxes','icons','nDots'],['lg','pp3','f3','cueDot','rCircle','boxes','auto','nTen'],['md','ppAll','fAll','cueNone','rWrite','nNone']]],
  S:['Writing','tracing, copying, writing words',[['xl','pp2','rTrace','spL','wide'],['lg','pp3','rL2','spL'],['md','ppAll','rWrite','spM']]],
  T:['Spelling','spelling names and words',[['xl','pp2','rL1','bank'],['lg','pp3','rL2','bank'],['md','ppAll','rL3','noBank']]],
  Z:['Fine Motor','grasp, cutting, coloring, tracing',[['xl','pp1','rPoint','spL','boxes'],['lg','pp2','rCircle','spL'],['md','ppAll','rWrite','spM']]],
@@ -432,6 +451,7 @@ function seedShuffle(arr,seed){let h=2166136261;for(const c of seed)h=Math.imul(
 const DIR_UI=[
  ['layout','Layout','seg',[['list','List'],['strip','Strip'],['grid','Grid'],['firstthen','First-Then'],['one','One at a time'],['cards','Cut-out cards']]],
  ['size','Size','seg',[['S','Small'],['M','Medium'],['L','Large']]],
+ ['numStyle','Step numbers look like','seg',[['plain','1.'],['big','Big 1'],['circle','● Circle'],['outline','○ Outline'],['square','□ Square'],['letter','A.'],['none','None']]],
  ['textPos','Words','seg',[['below','Below'],['above','Above'],['none','Pictures only']]],
  ['font','Font','seg',FONTS],
  ['numbers','Number the steps','chk'],['checks','Check-off boxes','chk']
@@ -486,10 +506,19 @@ function iconFor(text){
   for(const x of S.icons){if(!x.w||!x.i)continue;const m=t.match(new RegExp('[^a-z0-9]'+reEsc(x.w.toLowerCase())));if(m){const sc=[m.index,-x.w.length];if(!best||sc[0]<best.sc[0]||(sc[0]===best.sc[0]&&sc[1]<best.sc[1]))best={sc,i:x.i}}}
   return best?best.i:'';
 }
-function rich(s,hl=[]){
+function numHTML(n,st){if(st==='letter'){let t='',x=n;while(x>0){x--;t=String.fromCharCode(65+x%26)+t;x=Math.floor(x/26)}return `<span class="nb">${t}.</span>`}
+  const cls={circle:'circ',outline:'outl',square:'sq',big:'big'}[st];return cls?`<span class="nb ${cls}">${n}</span>`:`<span class="nb">${n}.</span>`}
+const showNum=o=>o.numbers&&o.numStyle!=='none';
+function numVis(n,mode){
+  if(mode==='dots')return `<span class="nvis">${'<i></i>'.repeat(n)}</span>`;
+  if(mode==='tenframe'){let h='',left=n;const fr=Math.max(1,Math.ceil(n/10));for(let f=0;f<fr;f++){let c='';for(let k=0;k<10;k++)c+=`<i class="${left-->0?'f':''}"></i>`;h+=`<span class="tf">${c}</span>`}return `<span class="tfs">${h}</span>`}
+  if(mode==='tally'){let h='';for(let g=0;g<Math.floor(n/5);g++)h+='<span class="tg five"><i></i><i></i><i></i><i></i></span>';if(n%5)h+=`<span class="tg">${'<i></i>'.repeat(n%5)}</span>`;return `<span class="tl">${h}</span>`}
+  return ''}
+function numSup(h,mode){if(!mode||mode==='none')return h;return h.replace(/(<[^>]*>)|(?<![#\w&.])(\d{1,2})(?![\w;.]|\.\d)/g,(m,tag,d)=>{if(tag)return tag;const n=+d;return n<=20?`<span class="nv">${d}${numVis(n,mode)}</span>`:d})}
+function rich(s,hl=[],ns){
   return String(s||'').split(/(img:\S+)/).map(p=>{
     if(p.startsWith('img:'))return `<img class="itm-img" src="${esc(p.slice(4))}" alt="">`;
-    let h=esc(p);hl.forEach(w=>{h=h.replace(new RegExp('(^|[^\\w])('+reEsc(esc(w))+')(?=[^\\w]|$)','gi'),'$1<mark>$2</mark>')});return h;
+    let h=esc(p);hl.forEach(w=>{h=h.replace(new RegExp('(^|[^\\w])('+reEsc(esc(w))+')(?=[^\\w]|$)','gi'),'$1<mark>$2</mark>')});return numSup(h,ns);
   }).join('');
 }
 function parseItems(t){return String(t||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
@@ -535,7 +564,7 @@ function renderSort(it,n,o,hl){
   const words=sortWords(it);const sp={S:2,M:3,L:4}[o.space]||3;const write=o.response==='write';
   const cats=`<div class="sort">${it.sort.map((g,gi)=>`<div class="scat" style="--c:${sortCol(o,gi)[0]}"><div class="scat-h">${rich(g.name,hl)}</div><div class="scat-drop" style="min-height:${write?g.words.length*1.9:sp*1.6}em">${write?g.words.map(()=>'<div class="r-line"></div>').join(''):''}</div></div>`).join('')}</div>`;
   const bank=write?`<div class="w-bank"><b>Words to sort</b>${words.map(x=>tileHTML(x,o,hl)).join('')}</div>`:`<div class="tiles"><span class="lab">✂️ Cut out the words and glue each one in its group</span>${words.map(x=>tileHTML(x,o,hl)).join('')}</div>`;
-  return `<div class="item ${o.boxes?'boxed':''}">${o.checks?'<i class="bx done-bx"></i>':''}<div class="q">${o.numbers?`<b class="num">${n}.</b>`:''}<span>${rich(it.q,hl)}</span></div>${write?bank+cats:cats+bank}</div>`;
+  return `<div class="item ${o.boxes?'boxed':''}">${o.checks?'<i class="bx done-bx"></i>':''}<div class="q">${showNum(o)?`<b class="num">${numHTML(n,o.numStyle)}</b>`:''}<span>${rich(it.q,hl,o.numSupport)}</span></div>${write?bank+cats:cats+bank}</div>`;
 }
 function cueCls(c,o){return c.ok?(o.answerCue==='highlight'?' cue-hi':o.answerCue==='dot'?' cue-dot':''):''}
 function renderItem(it,n,o,hl){
@@ -545,10 +574,10 @@ function renderItem(it,n,o,hl){
   if(o.response==='letters'&&ans){resp=`<div class="r-letters">${[...ans].map((c,k)=>c===' '?'<span class="gap"></span>':`<span class="${o.letterHint==='all'?'tr':''}">${o.letterHint==='all'||(o.letterHint==='first'&&k===0)?esc(c):''}</span>`).join('')}</div>`}
   else if(o.response==='trace'){const t=(it.choices.find(c=>c.ok)||{}).t||it.q;resp=`<div class="r-trace">${esc(t)}</div>`}
   else if(ch.length){const m=['check','point'].includes(o.response)?o.response:'circle';
-    resp=`<div class="r-choices m-${m}">${ch.map(c=>`<span class="ch${cueCls(c,o)}">${m==='check'?'<i class="bx"></i>':''}${rich(c.t,hl)}</span>`).join('')}</div>`}
+    resp=`<div class="r-choices m-${m}">${ch.map(c=>`<span class="ch${cueCls(c,o)}">${m==='check'?'<i class="bx"></i>':''}${rich(c.t,hl,o.numSupport)}</span>`).join('')}</div>`}
   else if(o.response==='point'||o.response==='check')resp=`<div class="r-box" style="height:${sp*2}em"></div>`;
   else resp=Array.from({length:sp},()=>'<div class="r-line"></div>').join('');
-  return `<div class="item ${o.boxes?'boxed':''}">${o.checks?'<i class="bx done-bx"></i>':''}<div class="q">${o.numbers?`<b class="num">${n}.</b>`:''}<span>${rich(it.q,hl)}</span></div>${resp}</div>`;
+  return `<div class="item ${o.boxes?'boxed':''}">${o.checks?'<i class="bx done-bx"></i>':''}<div class="q">${showNum(o)?`<b class="num">${numHTML(n,o.numStyle)}</b>`:''}<span>${rich(it.q,hl,o.numSupport)}</span></div>${resp}</div>`;
 }
 function renderWork(doc,opts,label=''){
   const o={...ADAPT_OPTS,...opts};const items=parseItems(doc.items);
@@ -574,7 +603,7 @@ function renderWork(doc,opts,label=''){
 function dSteps(doc){return(doc.steps||[]).filter(s=>(s.text||'').trim()||s.icon)}
 function stepCard(s,i,o,done){
   const txt=o.textPos==='none'?'':`<div class="d-txt">${esc(s.text)}</div>`;
-  return `<div class="d-step ${done&&done.has(i)?'done':''}" data-i="${i}">${o.checks?'<i class="bx d-bx"></i>':''}${o.numbers?`<b class="d-num">${i+1}</b>`:''}${o.textPos==='above'?txt:''}<div class="d-ic">${iconHTML(s.icon||iconFor(s.text)||'⭐')}</div>${o.textPos!=='above'?txt:''}</div>`;
+  return `<div class="d-step ${done&&done.has(i)?'done':''}" data-i="${i}">${o.checks?'<i class="bx d-bx"></i>':''}${showNum(o)?`<b class="d-num">${numHTML(i+1,o.numStyle)}</b>`:''}${o.textPos==='above'?txt:''}<div class="d-ic">${iconHTML(s.icon||iconFor(s.text)||'⭐')}</div>${o.textPos!=='above'?txt:''}</div>`;
 }
 function renderDir(doc,{screen=false,done=null,idx=0}={}){
   const o={...DIR_OPTS,...doc.opts};const st=dSteps(doc);let body;
@@ -859,8 +888,8 @@ function drawScreen(){
   body.innerHTML=`<div class="sc-work f-${o.font} ${o.spacing==='wide'?'sp-wide':''}">
     ${dirs.length?`<div class="w-dirs">${dirs.map(x=>`<div class="w-dir">${o.dirIcons?iconHTML(iconFor(x)||'⭐','w-dico'):''}<span>${rich(x,hl)}</span></div>`).join('')}</div>`:''}
     ${o.wordBank&&bank.length?`<div class="w-bank"><b>Word bank</b>${bank.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}
-    <div class="sc-q">${o.numbers?`<span>${SC.i+1}.</span>`:''}<span>${rich(it.q,hl)}</span></div>
-    ${it.sort?sortH:ch.length?`<div class="sc-choices">${ch.map((c,k)=>`<button class="sc-ch${cueCls(c,o)} ${SC.ans[SC.i]===k?'sel':''}" data-k="${k}">${rich(c.t,hl)}</button>`).join('')}</div>`:`<textarea class="sc-write" placeholder="Type your answer (or say it to your teacher)">${esc(SC.ans[SC.i]||'')}</textarea>`}
+    <div class="sc-q">${showNum(o)?numHTML(SC.i+1,o.numStyle):''}<span>${rich(it.q,hl,o.numSupport)}</span></div>
+    ${it.sort?sortH:ch.length?`<div class="sc-choices">${ch.map((c,k)=>`<button class="sc-ch${cueCls(c,o)} ${SC.ans[SC.i]===k?'sel':''}" data-k="${k}">${rich(c.t,hl,o.numSupport)}</button>`).join('')}</div>`:`<textarea class="sc-write" placeholder="Type your answer (or say it to your teacher)">${esc(SC.ans[SC.i]||'')}</textarea>`}
     <div class="sc-nav"><button data-nav="-1" ${SC.i===0?'disabled':''}>◀ Back</button><span class="dots">${items.map((_,k)=>`<i class="${k===SC.i?'on':''}"></i>`).join('')}</span><button data-nav="1" class="pri">Next ▶</button></div></div>`;
 }
 function initScreen(){
