@@ -107,7 +107,27 @@ img.w-dico{height:1.6em;width:1.6em;object-fit:contain}
 .item.boxed{border:2px solid #bbb;border-radius:12px;padding:.6em .8em}
 .q{display:flex;gap:.5em;align-items:baseline}
 .num{min-width:1.4em}
-.done-bx{position:absolute;right:.6em;top:.6em}
+.done-bx{position:absolute;right:.6em;top:.6em;display:flex;align-items:center;line-height:1}
+.done-bx.dp-mr{top:50%;transform:translateY(-50%)}.done-bx.dp-br{top:auto;bottom:.6em}
+.dm-S{font-size:.75em}.dm-M{font-size:1em}.dm-L{font-size:1.5em}.dm-XL{font-size:2.2em}
+.done-bx .bx,.d-bx .bx{margin:0}.bx.circ{border-radius:50%}.mk{line-height:1}.mk-w{display:flex;align-items:center;gap:.25em;font-size:.8em;font-weight:700}
+.r-line.dot{border-bottom-style:dashed}
+.r-line.hw{height:2.3em;border-top:1.5px solid #999;margin-top:.3em;background:repeating-linear-gradient(to right,#aaa 0 8px,transparent 8px 14px) 0 50%/100% 2px no-repeat}
+.r-box.solid{border-style:solid;border-color:#555}
+.w-break.bc-blue{background:#e7f0ff;border-color:#5b7fd6}.w-break.bc-green{background:#e6f5e8;border-color:#4a9d5b}.w-break.bc-pink{background:#fde8f0;border-color:#d8608f}.w-break.bc-gray{background:#f2f2f2;border-color:#888}
+.w-break.bz-S{padding:.25em}.w-break.bz-L{padding:.7em;border-width:3px}.w-break.bz-XL{padding:1.2em;border-width:4px;border-radius:18px}
+.optH{margin:1.1em 0 .2em;padding-top:.6em;border-top:1px solid var(--line);opacity:1;font-size:.95em}
+/* text & numbers sized on their own (boxes stay the same) */
+.w-head h1{font-size:calc(1.5em*var(--ts,1))}
+.w-name{font-size:calc(.8em*var(--ts,1))}
+.w-dir>span,.q>span,.r-choices,.w-bank,.tiles .tile,.scat-h,.sc-q>span:not(.nb),.sc-tiles,.scat-drop .tile{font-size:calc(1em*var(--ts,1))}
+.w-bank .tile{font-size:1em}
+.r-trace{font-size:calc(1.7em*var(--ts,1))}
+.r-letters{font-size:calc(1em*var(--ts,1))}
+.w-break{font-size:calc(.7em*var(--ts,1))}.w-break.bz-S{font-size:calc(.55em*var(--ts,1))}.w-break.bz-L{font-size:calc(.95em*var(--ts,1))}.w-break.bz-XL{font-size:calc(1.25em*var(--ts,1))}
+.q>.num,.sc-q>.nb{font-size:calc(1em*var(--ns,1))}
+.nv{font-size:calc(var(--ns,1) / var(--ts,1) * 1em)}
+.sc-ch{font-size:calc(1.2em*var(--ts,1))}
 .itm-img{max-height:4em;max-width:100%;vertical-align:middle;border-radius:6px}
 mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
 .bx{display:inline-block;width:.95em;height:.95em;border:2.5px solid #333;border-radius:4px;vertical-align:middle;margin-right:.35em;flex:none}
@@ -155,9 +175,11 @@ mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
 .d-title{text-align:center;font-size:1.7em;margin:0 0 .6em}
 .d-step{background:#fff;border:3px solid #333;border-radius:16px;padding:.6em;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;break-inside:avoid}
 .d-ic{line-height:1}.d-ic img{object-fit:contain;display:block}
-.ds-S .d-ic{font-size:44px}.ds-S .d-ic img{height:60px;width:60px}.ds-S .d-txt{font-size:16px}
-.ds-M .d-ic{font-size:70px}.ds-M .d-ic img{height:96px;width:96px}.ds-M .d-txt{font-size:22px}
-.ds-L .d-ic{font-size:110px}.ds-L .d-ic img{height:150px;width:150px}.ds-L .d-txt{font-size:30px}
+.ds-S{--dt:16px}.ds-S .d-ic{font-size:44px}.ds-S .d-ic img{height:60px;width:60px}
+.ds-M{--dt:22px}.ds-M .d-ic{font-size:70px}.ds-M .d-ic img{height:96px;width:96px}
+.ds-L{--dt:30px}.ds-L .d-ic{font-size:110px}.ds-L .d-ic img{height:150px;width:150px}
+.d-txt{font-size:calc(var(--dt,22px)*var(--ts,1))}
+.d-num{font-size:calc(var(--dt,22px)*.75*var(--ns,1))!important}
 .d-txt{font-weight:700;line-height:1.2}
 .d-num{position:absolute;top:.3em;left:.45em;font-size:1em;display:flex}
 .nb{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;font-weight:700;line-height:1;flex:none}
@@ -176,11 +198,12 @@ mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
 .tl{display:flex;gap:.3em;margin-top:.15em}.tg{position:relative;display:flex;gap:.14em;padding:0 .05em}
 .tg i{width:.1em;height:.9em;background:#333;display:block}
 .tg.five::after{content:'';position:absolute;left:-.15em;right:-.15em;top:42%;height:.11em;background:#333;transform:rotate(-28deg)}
-.d-bx{position:absolute;top:.4em;right:.4em;margin:0;width:1.2em;height:1.2em}
+.d-bx{position:absolute;top:.4em;right:.4em;display:flex;line-height:1;font-size:calc(var(--dt,22px)*.9)}
+.d-bx.dm-S{font-size:calc(var(--dt,22px)*.65)}.d-bx.dm-L{font-size:calc(var(--dt,22px)*1.35)}.d-bx.dm-XL{font-size:calc(var(--dt,22px)*2)}
 .d-list{display:flex;flex-direction:column;gap:.6em}
-.d-list .d-step{flex-direction:row;justify-content:flex-start;gap:1em;padding:.5em 1.2em .5em 2.6em;text-align:left}
-.d-list .d-num{top:50%;transform:translateY(-50%)}
-.d-list .d-bx{top:50%;transform:translateY(-50%);right:.8em}
+.d-list .d-step{flex-direction:row;justify-content:flex-start;gap:1em;padding:.5em 1.2em;text-align:left}
+.d-list .d-num{position:static;transform:none}
+.d-list .d-bx{position:relative;top:auto;right:auto;transform:none;margin-left:auto;order:9}
 .d-strip{display:flex;align-items:stretch;gap:.4em;flex-wrap:wrap;justify-content:center}
 .d-strip .d-step{flex:1;min-width:120px;max-width:220px}
 .d-arrow{display:flex;align-items:center;font-size:1.8em;opacity:.6}
@@ -378,31 +401,52 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const clone=o=>JSON.parse(JSON.stringify(o));
 
-const ADAPT_OPTS={numStyle:'plain',numSupport:'none',answerCue:'none',sortColor:'header',letterHint:'first',autoHL:false,size:'M',perPage:0,response:'write',space:'M',maxChoices:0,spacing:'normal',font:'atkinson',overlay:'none',highlight:'',dirIcons:true,repeatDirs:true,wordBank:true,numbers:true,boxes:true,checks:false,nameLine:true,breakCard:false};
-const DIR_OPTS={numStyle:'circle',layout:'list',size:'M',textPos:'below',font:'atkinson',numbers:true,checks:true};
+const ADAPT_OPTS={numSize:'M',boxSize:'M',lineStyle:'lines',doneStyle:'box',doneSize:'M',donePos:'tr',endCard:false,breakColor:'yellow',breakSize:'M',breakText:'⭐ Great work! Take a break, then turn the page ➡️',endText:'🎉 All done! Show your teacher.',numStyle:'plain',numSupport:'none',answerCue:'none',sortColor:'header',letterHint:'first',autoHL:false,size:'M',perPage:0,response:'write',space:'M',maxChoices:0,spacing:'normal',font:'atkinson',overlay:'none',highlight:'',dirIcons:true,repeatDirs:true,wordBank:true,numbers:true,boxes:true,checks:false,nameLine:true,breakCard:false};
+const DIR_OPTS={textSize:'M',numSize:'M',checkStyle:'box',checkSize:'M',numStyle:'circle',layout:'list',size:'M',textPos:'below',font:'atkinson',numbers:true,checks:true};
 const FONTS=[['atkinson','Clear'],['lexend','Lexend'],['comic','Comic'],['andika','Print a']];
+const SIZES=[['S','Small'],['M','Medium'],['L','Large'],['XL','X-Large']];
+const MARKS=[['box','□ Box'],['circle','○ Circle'],['star','☆ Star'],['smile','🙂'],['thumb','👍'],['word','☐ Done']];
 const ADAPT_UI=[
- ['size','Text size','seg',[['S','Small'],['M','Medium'],['L','Large'],['XL','X-Large']]],
+ ['h','📏 Size & layout'],
+ ['size','Text size','seg',SIZES],
+ ['numSize','Number size','seg',SIZES],
+ ['boxSize','Page & box size','seg',SIZES],
  ['perPage','Items per page','seg',[[0,'All'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[6,'6']]],
- ['numStyle','Item numbers look like','seg',[['plain','1.'],['big','Big 1'],['circle','● Circle'],['outline','○ Outline'],['square','□ Square'],['letter','A.'],['none','None']]],
- ['numSupport','Numbers in problems (0–20) show','seg',[['none','Numeral only'],['dots','Dots'],['tenframe','Ten frame'],['tally','Tally marks']]],
- ['response','Answer by','seg',[['write','Write'],['circle','Circle'],['check','Check box'],['point','Point / touch'],['trace','Trace'],['letters','Letter boxes']]],
- ['answerCue','Answer cue','seg',[['none','None'],['dot','Small dot'],['highlight','Highlight answer']]],
- ['sortColor','Sorting colors','seg',[['full','Words match group'],['dot','Color dot'],['header','Groups only'],['off','No color']]],
- ['letterHint','Letter boxes show','seg',[['all','All (trace)'],['first','First letter'],['none','Blank']]],
- ['space','Answer space','seg',[['S','Small'],['M','Medium'],['L','Large']]],
- ['maxChoices','Choices shown','seg',[[0,'All'],[2,'2'],[3,'3'],[4,'4']]],
  ['spacing','Spacing','seg',[['normal','Normal'],['wide','Wide']]],
  ['font','Font','seg',FONTS],
  ['overlay','Paper color','seg',[['none','White'],['cream','Cream'],['blue','Blue'],['yellow','Yellow'],['green','Green']]],
+ ['h','🔢 Numbers'],
+ ['numbers','Number items','chk'],
+ ['numStyle','Item numbers look like','seg',[['plain','1.'],['big','Big 1'],['circle','● Circle'],['outline','○ Outline'],['square','□ Square'],['letter','A.'],['none','None']]],
+ ['numSupport','Numbers in problems (0–20) show','seg',[['none','Numeral only'],['dots','Dots'],['tenframe','Ten frame'],['tally','Tally marks']]],
+ ['h','✏️ Answers'],
+ ['response','Answer by','seg',[['write','Write'],['circle','Circle'],['check','Check box'],['point','Point / touch'],['trace','Trace'],['letters','Letter boxes']]],
+ ['space','Answer space','seg',[['S','Small'],['M','Medium'],['L','Large'],['XL','X-Large']]],
+ ['lineStyle','Answer lines look like','seg',[['lines','Lines'],['dotted','Dotted lines'],['hw','Handwriting lines'],['box','Answer box'],['none','Blank space']]],
+ ['maxChoices','Choices shown','seg',[[0,'All'],[2,'2'],[3,'3'],[4,'4']]],
+ ['answerCue','Answer cue','seg',[['none','None'],['dot','Small dot'],['highlight','Highlight answer']]],
+ ['letterHint','Letter boxes show','seg',[['all','All (trace)'],['first','First letter'],['none','Blank']]],
+ ['sortColor','Sorting colors','seg',[['full','Words match group'],['dot','Color dot'],['header','Groups only'],['off','No color']]],
+ ['h','✅ Done box'],
+ ['checks','Done box on each item','chk'],
+ ['doneStyle','Done box looks like','seg',MARKS],
+ ['doneSize','Done box size','seg',SIZES],
+ ['donePos','Done box goes','seg',[['tr','Top right'],['mr','Middle right'],['br','Bottom right']]],
+ ['h','⭐ Break & end boxes'],
+ ['breakCard','Break box between pages','chk'],
+ ['endCard','“All done” box on the last page','chk'],
+ ['breakColor','Box color','seg',[['yellow','Yellow'],['blue','Blue'],['green','Green'],['pink','Pink'],['gray','Gray']]],
+ ['breakSize','Box size','seg',SIZES],
+ ['breakText','Break box words','text'],
+ ['endText','All done box words','text'],
+ ['h','🖍️ Highlighting & more'],
  ['highlight','Highlight words (commas)','text'],['autoHL','Auto-highlight key words (wh- words, more/less, group names)','chk'],
  ['dirIcons','Pictures on directions','chk'],['repeatDirs','Repeat directions on every page','chk'],['wordBank','Show word bank','chk'],
- ['numbers','Number items','chk'],['boxes','Box around each item','chk'],['checks','“Done” box on each item','chk'],
- ['nameLine','Name & date line','chk'],['breakCard','Break reminder between pages','chk']
+ ['boxes','Box around each item','chk'],['nameLine','Name & date line','chk']
 ];
 /* ---------- ABLLS-R adapt menu (levels follow Goal Clusters: Objective 1 / 2 / 3) ---------- */
 const CARDS={
- xl:['Extra-large print','Bigger text, less on the page.',{size:'XL'}],lg:['Large print','',{size:'L'}],md:['Regular print','',{size:'M'}],
+ xl:['Extra-large print','Bigger text and numbers, larger boxes, less on the page.',{size:'XL',numSize:'XL',boxSize:'L'}],lg:['Large print','',{size:'L',numSize:'L',boxSize:'M'}],md:['Regular print','',{size:'M',numSize:'M',boxSize:'M'}],
  pp1:['1 item per page','One task at a time lowers visual load.',{perPage:1}],pp2:['2 items per page','',{perPage:2}],pp3:['3 items per page','',{perPage:3}],ppAll:['All items on the page','',{perPage:0}],
  f2:['Field of 2','Two choices, like early receptive ID (C10–C12).',{maxChoices:2}],f3:['Field of 3','',{maxChoices:3}],f4:['Field of 4','',{maxChoices:4}],fAll:['Full field','All choices shown.',{maxChoices:0}],
  cueHi:['Errorless: answer highlighted','The right answer is highlighted, so every practice is correct practice.',{answerCue:'highlight'}],
@@ -450,11 +494,16 @@ const PAL=[['#3f6fb5','#dce8f8'],['#e07b1f','#fde5cf'],['#3d9a4f','#dbf0de'],['#
 function seedShuffle(arr,seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);const a=arr.slice();for(let i=a.length-1;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const DIR_UI=[
  ['layout','Layout','seg',[['list','List'],['strip','Strip'],['grid','Grid'],['firstthen','First-Then'],['one','One at a time'],['cards','Cut-out cards']]],
- ['size','Size','seg',[['S','Small'],['M','Medium'],['L','Large']]],
+ ['size','Picture & card size','seg',[['S','Small'],['M','Medium'],['L','Large']]],
+ ['textSize','Text size','seg',SIZES],
+ ['numSize','Number size','seg',SIZES],
+ ['numbers','Number the steps','chk'],
  ['numStyle','Step numbers look like','seg',[['plain','1.'],['big','Big 1'],['circle','● Circle'],['outline','○ Outline'],['square','□ Square'],['letter','A.'],['none','None']]],
  ['textPos','Words','seg',[['below','Below'],['above','Above'],['none','Pictures only']]],
  ['font','Font','seg',FONTS],
- ['numbers','Number the steps','chk'],['checks','Check-off boxes','chk']
+ ['checks','Check-off boxes','chk'],
+ ['checkStyle','Check box looks like','seg',MARKS],
+ ['checkSize','Check box size','seg',SIZES]
 ];
 const DEFAULT_ICONS=[['raise hand','✋'],['turn in','📥'],['hand in','📥'],['line up','🚶'],['wash','🧼'],['write','✏️'],['trace','✍️'],['read','📖'],['cut','✂️'],['glue','🧴'],['color','🖍️'],['circle','⭕'],['draw','🎨'],['name','🏷️'],['count','🔢'],['add','➕'],['subtract','➖'],['match','🔗'],['listen','👂'],['look','👀'],['point','👉'],['touch','👆'],['sit','🪑'],['quiet','🤫'],['wait','⏳'],['clean','🧹'],['check','✅'],['finish','🏁'],['done','🏁'],['break','🛋️'],['ask','🙋'],['help','🙋'],['get','🎒'],['backpack','🎒'],['folder','📂'],['open','📂'],['think','💭'],['say','🗣️'],['talk','🗣️'],['sort','🗂️'],['choose','👆'],['pick','👆'],['fold','📄'],['paper','📄'],['timer','⏲️'],['eat','🍎'],['snack','🍎'],['lunch','🥪'],['drink','🥤'],['bathroom','🚻'],['toilet','🚽'],['flush','🚽'],['water','🚰'],['soap','🧼'],['rinse','💦'],['dry','🧻'],['scrub','🙌'],['computer','💻'],['ipad','📱'],['tablet','📱'],['put','📦'],['walk','🚶'],['hands','🙌'],['pencil','✏️'],['book','📖'],['math','🔢'],['spell','🔤'],['letter','🔤'],['word','🔤'],['picture','🖼️'],['clap','👏'],['breathe','🌬️'],['calm','😌'],['stop','🛑'],['play','🧸'],['coat','🧥'],['shoes','👟'],['bus','🚌'],['home','🏠'],['music','🎵'],['do the work','📝'],['work','📝'],['task','📝'],['hang','🪝'],['go','➡️']];
 const DIR_TEMPLATES=[
@@ -534,6 +583,7 @@ function allTags(){const s=new Set();S.library.forEach(d=>(d.tags||[]).forEach(t
 /* ---------- option builder (shared by editors + profiles) ---------- */
 function buildOpts(el,ui,get,set){
   el.innerHTML=ui.map(([k,lab,type,opts])=>{
+    if(k==='h')return `<h4 class="optH">${lab}</h4>`;
     if(type==='seg')return `<div class="fld"><label>${lab}</label><div class="seg" data-k="${k}">${opts.map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join('')}</div></div>`;
     if(type==='text')return `<div class="fld"><label>${lab}</label><input type="text" data-k="${k}"></div>`;
     return `<label class="chk"><input type="checkbox" data-k="${k}"> ${lab}</label>`;
@@ -562,22 +612,30 @@ const sortCol=(o,gi)=>o.sortColor==='off'?['#555','#f2f2f2']:PAL[gi%PAL.length];
 function tileHTML(x,o,hl,extra=''){const[c,l]=sortCol(o,x.gi);const cls=o.sortColor==='full'?'t-full':o.sortColor==='dot'?'t-dot':'';return `<span class="tile ${cls} ${extra}" style="--c:${c};--l:${l}">${rich(x.w,hl)}</span>`}
 function renderSort(it,n,o,hl){
   const words=sortWords(it);const sp={S:2,M:3,L:4}[o.space]||3;const write=o.response==='write';
-  const cats=`<div class="sort">${it.sort.map((g,gi)=>`<div class="scat" style="--c:${sortCol(o,gi)[0]}"><div class="scat-h">${rich(g.name,hl)}</div><div class="scat-drop" style="min-height:${write?g.words.length*1.9:sp*1.6}em">${write?g.words.map(()=>'<div class="r-line"></div>').join(''):''}</div></div>`).join('')}</div>`;
+  const cats=`<div class="sort">${it.sort.map((g,gi)=>`<div class="scat" style="--c:${sortCol(o,gi)[0]}"><div class="scat-h">${rich(g.name,hl)}</div><div class="scat-drop" style="min-height:${write?g.words.length*1.9:sp*1.6}em">${write?linesHTML(o,g.words.length):''}</div></div>`).join('')}</div>`;
   const bank=write?`<div class="w-bank"><b>Words to sort</b>${words.map(x=>tileHTML(x,o,hl)).join('')}</div>`:`<div class="tiles"><span class="lab">✂️ Cut out the words and glue each one in its group</span>${words.map(x=>tileHTML(x,o,hl)).join('')}</div>`;
-  return `<div class="item ${o.boxes?'boxed':''}">${o.checks?'<i class="bx done-bx"></i>':''}<div class="q">${showNum(o)?`<b class="num">${numHTML(n,o.numStyle)}</b>`:''}<span>${rich(it.q,hl,o.numSupport)}</span></div>${write?bank+cats:cats+bank}</div>`;
+  return `<div class="item ${o.boxes?'boxed':''}">${doneHTML(o)}<div class="q">${showNum(o)?`<b class="num">${numHTML(n,o.numStyle)}</b>`:''}<span>${rich(it.q,hl,o.numSupport)}</span></div>${write?bank+cats:cats+bank}</div>`;
 }
+const TS={S:.8,M:1,L:1.3,XL:1.7};
+const szVars=o=>`--ts:${TS[o.size]||1};--ns:${TS[o.numSize]||1}`;
+function markHTML(st){return({circle:'<i class="bx circ"></i>',star:'<span class="mk">☆</span>',smile:'<span class="mk">🙂</span>',thumb:'<span class="mk">👍</span>',word:'<span class="mk-w"><i class="bx"></i>Done</span>'})[st]||'<i class="bx"></i>'}
+const doneHTML=o=>o.checks?`<span class="done-bx dp-${o.donePos} dm-${o.doneSize}">${markHTML(o.doneStyle)}</span>`:'';
+function linesHTML(o,n){const st=o.lineStyle||'lines';
+  if(st==='box')return `<div class="r-box solid" style="height:${n*2}em"></div>`;
+  if(st==='none')return `<div style="height:${n*1.9}em"></div>`;
+  return Array.from({length:n},()=>`<div class="r-line ${st==='dotted'?'dot':st==='hw'?'hw':''}"></div>`).join('')}
 function cueCls(c,o){return c.ok?(o.answerCue==='highlight'?' cue-hi':o.answerCue==='dot'?' cue-dot':''):''}
 function renderItem(it,n,o,hl){
   if(it.sort)return renderSort(it,n,o,hl);
-  const ch=reduceChoices(it.choices,+o.maxChoices);const sp={S:1,M:2,L:3}[o.space]||2;let resp='';
+  const ch=reduceChoices(it.choices,+o.maxChoices);const sp={S:1,M:2,L:3,XL:5}[o.space]||2;let resp='';
   const ans=(it.choices.find(c=>c.ok)||(it.choices.length===1?it.choices[0]:null)||{}).t;
   if(o.response==='letters'&&ans){resp=`<div class="r-letters">${[...ans].map((c,k)=>c===' '?'<span class="gap"></span>':`<span class="${o.letterHint==='all'?'tr':''}">${o.letterHint==='all'||(o.letterHint==='first'&&k===0)?esc(c):''}</span>`).join('')}</div>`}
   else if(o.response==='trace'){const t=(it.choices.find(c=>c.ok)||{}).t||it.q;resp=`<div class="r-trace">${esc(t)}</div>`}
   else if(ch.length){const m=['check','point'].includes(o.response)?o.response:'circle';
     resp=`<div class="r-choices m-${m}">${ch.map(c=>`<span class="ch${cueCls(c,o)}">${m==='check'?'<i class="bx"></i>':''}${rich(c.t,hl,o.numSupport)}</span>`).join('')}</div>`}
   else if(o.response==='point'||o.response==='check')resp=`<div class="r-box" style="height:${sp*2}em"></div>`;
-  else resp=Array.from({length:sp},()=>'<div class="r-line"></div>').join('');
-  return `<div class="item ${o.boxes?'boxed':''}">${o.checks?'<i class="bx done-bx"></i>':''}<div class="q">${showNum(o)?`<b class="num">${numHTML(n,o.numStyle)}</b>`:''}<span>${rich(it.q,hl,o.numSupport)}</span></div>${resp}</div>`;
+  else resp=linesHTML(o,sp);
+  return `<div class="item ${o.boxes?'boxed':''}">${doneHTML(o)}<div class="q">${showNum(o)?`<b class="num">${numHTML(n,o.numStyle)}</b>`:''}<span>${rich(it.q,hl,o.numSupport)}</span></div>${resp}</div>`;
 }
 function renderWork(doc,opts,label=''){
   const o={...ADAPT_OPTS,...opts};const items=parseItems(doc.items);
@@ -594,8 +652,9 @@ function renderWork(doc,opts,label=''){
     const dirH=dirs.length&&(pi===0||o.repeatDirs)?`<div class="w-dirs">${dirs.map((d,i)=>`<div class="w-dir">${o.dirIcons?iconHTML(iconFor(d)||'⭐','w-dico'):''}<span>${dirs.length>1?`<b>${i+1}.</b> `:''}${rich(d,hl)}</span></div>`).join('')}</div>`:'';
     const bankH=o.wordBank&&bank.length?`<div class="w-bank"><b>Word bank</b>${bank.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:'';
     const itemsH=ch.length?ch.map(it=>renderItem(it,++n,o,hl)).join(''):'<div class="empty-msg">Type items on the left to see them here.</div>';
-    const brk=o.breakCard&&pi<chunks.length-1?'<div class="w-break">⭐ Great work! Take a break, then turn the page ➡️</div>':'';
-    return `<div class="page ov-${o.overlay} f-${o.font} s-${o.size} sp-${o.spacing}">${head}${dirH}${bankH}<div class="w-items">${itemsH}</div>${brk}</div>`;
+    const last=pi===chunks.length-1;const bx=t=>`<div class="w-break bc-${o.breakColor} bz-${o.breakSize}">${esc(t)}</div>`;
+    const brk=o.breakCard&&!last?bx(o.breakText):o.endCard&&last?bx(o.endText):'';
+    return `<div class="page ov-${o.overlay} f-${o.font} s-${o.boxSize} sp-${o.spacing}" style="${szVars(o)}">${head}${dirH}${bankH}<div class="w-items">${itemsH}</div>${brk}</div>`;
   }).join('');
 }
 
@@ -603,7 +662,7 @@ function renderWork(doc,opts,label=''){
 function dSteps(doc){return(doc.steps||[]).filter(s=>(s.text||'').trim()||s.icon)}
 function stepCard(s,i,o,done){
   const txt=o.textPos==='none'?'':`<div class="d-txt">${esc(s.text)}</div>`;
-  return `<div class="d-step ${done&&done.has(i)?'done':''}" data-i="${i}">${o.checks?'<i class="bx d-bx"></i>':''}${showNum(o)?`<b class="d-num">${numHTML(i+1,o.numStyle)}</b>`:''}${o.textPos==='above'?txt:''}<div class="d-ic">${iconHTML(s.icon||iconFor(s.text)||'⭐')}</div>${o.textPos!=='above'?txt:''}</div>`;
+  return `<div class="d-step ${done&&done.has(i)?'done':''}" data-i="${i}">${o.checks?`<span class="d-bx dm-${o.checkSize}">${markHTML(o.checkStyle)}</span>`:''}${showNum(o)?`<b class="d-num">${numHTML(i+1,o.numStyle)}</b>`:''}${o.textPos==='above'?txt:''}<div class="d-ic">${iconHTML(s.icon||iconFor(s.text)||'⭐')}</div>${o.textPos!=='above'?txt:''}</div>`;
 }
 function renderDir(doc,{screen=false,done=null,idx=0}={}){
   const o={...DIR_OPTS,...doc.opts};const st=dSteps(doc);let body;
@@ -611,7 +670,7 @@ function renderDir(doc,{screen=false,done=null,idx=0}={}){
   else if(o.layout==='firstthen'){const labs=['First','Then','Next'];body=`<div class="d-ft">${st.slice(0,3).map((s,i)=>`<div class="d-ftcol"><div class="d-ftlab">${labs[i]}</div>${stepCard(s,i,o,done)}</div>`).join('<div class="d-arrow">➜</div>')}</div>`}
   else if(o.layout==='one'&&screen){const i=Math.min(idx,st.length-1);body=`<div class="d-one">${stepCard(st[i],i,o,done)}</div><div class="sc-nav"><button data-nav="-1">◀ Back</button><span class="dots">${st.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span><button data-nav="1">Next ▶</button></div>`}
   else{const lay=o.layout==='one'?'grid':o.layout;body=`<div class="d-${lay}">${st.map((s,i)=>stepCard(s,i,o,done)).join(lay==='strip'?'<div class="d-arrow">➜</div>':'')}</div>`}
-  return `<div class="dirs ds-${o.size} f-${o.font}">${doc.title?`<h1 class="d-title">${esc(doc.title)}</h1>`:''}${body}</div>`;
+  return `<div class="dirs ds-${o.size} f-${o.font}" style="--ts:${TS[o.textSize]||1};--ns:${TS[o.numSize]||1}">${doc.title?`<h1 class="d-title">${esc(doc.title)}</h1>`:''}${body}</div>`;
 }
 
 /* ===================== TABS / THEME ===================== */
@@ -885,7 +944,7 @@ function drawScreen(){
     sortH=`<div class="sort">${it.sort.map((g,gi)=>`<div class="scat" data-cat="${gi}" style="--c:${sortCol(o,gi)[0]}"><div class="scat-h">${rich(g.name,hl)}</div><div class="scat-drop">${words.map((x,k)=>st.placed[k]===gi?tileHTML(x,o,hl):'').join('')}</div></div>`).join('')}</div>
      <div class="sc-tiles">${words.map((x,k)=>st.placed[k]===undefined?tileHTML(x,o,hl,(st.sel===k?'sel ':'')+'" data-t="'+k):'').join('')}</div>
      ${Object.keys(st.placed).length===words.length?'<div class="sc-done" style="font-size:1.4em;padding:.5em">⭐ All sorted! ⭐</div>':'<p class="hint">Tap a word, then tap its group.</p>'}`}
-  body.innerHTML=`<div class="sc-work f-${o.font} ${o.spacing==='wide'?'sp-wide':''}">
+  body.innerHTML=`<div class="sc-work f-${o.font} ${o.spacing==='wide'?'sp-wide':''}" style="${szVars(o)}">
     ${dirs.length?`<div class="w-dirs">${dirs.map(x=>`<div class="w-dir">${o.dirIcons?iconHTML(iconFor(x)||'⭐','w-dico'):''}<span>${rich(x,hl)}</span></div>`).join('')}</div>`:''}
     ${o.wordBank&&bank.length?`<div class="w-bank"><b>Word bank</b>${bank.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}
     <div class="sc-q">${showNum(o)?numHTML(SC.i+1,o.numStyle):''}<span>${rich(it.q,hl,o.numSupport)}</span></div>
