@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adapt Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@400;600&family=Comic+Neue:wght@400;700&family=Andika&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#5b7fd6;--ink:#2b2d42;--bg:#f6f4ef;--card:#fff;--line:#dfe2ea;--soft:#eef1f8;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.45em .8em;display:inline-flex;align-items:center;gap:.35em;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--accent)}
+button.pri,.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button.sm,.btn.sm{padding:.25em .5em;font-size:.9em}
+input[type=text],input:not([type]),select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.5em .65em;background:#fff}
+textarea{resize:vertical;line-height:1.4}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+h2{margin:.2em 0 .6em;font-size:1.3em}h3{margin:1.1em 0 .5em;font-size:1.05em}h4{margin:.9em 0 .4em;font-size:.95em;opacity:.75}
+small,.hint{opacity:.7;font-weight:400}.hint{font-size:.85em;margin-top:.3em}
+code{background:var(--soft);padding:.05em .35em;border-radius:5px;font-size:.9em}
+.hide{display:none!important}
+.row{display:flex;gap:.5em;align-items:center;flex-wrap:wrap}.row>input,.row>select{flex:1;min-width:120px}
+.fld{margin:.65em 0}.fld>label{display:block;font-weight:700;margin-bottom:.3em;font-size:.92em}
+.chk{display:flex;align-items:center;gap:.45em;margin:.35em 0;cursor:pointer;font-size:.93em}
+.chk input{width:1.1em;height:1.1em;accent-color:var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:.3em}.seg button{padding:.3em .65em;font-size:.88em;border-radius:20px}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* header */
+header{background:#fff;border-bottom:1px solid var(--line);padding:.7em 1.2em;display:flex;align-items:center;gap:1em;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:.6em;margin-right:auto}
+.logo{font-size:2em;line-height:1;display:flex}.logo img{height:42px;width:42px;object-fit:contain;border-radius:8px}
+.brand h1{margin:0;font-size:1.3em}.brand p{margin:0;font-size:.85em;opacity:.7}
+nav{display:flex;gap:.35em;flex-wrap:wrap}
+nav button{border-radius:20px;border-color:transparent;background:transparent}
+nav button.on{background:var(--accent);color:#fff}
+#saved{font-size:.8em;opacity:.65;min-width:7em;text-align:right}
+
+main{padding:1.1em;max-width:1500px;margin:0 auto}
+.work{display:grid;grid-template-columns:390px 1fr;gap:1.1em;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1em 1.1em;position:sticky;top:5.2em;max-height:calc(100vh - 6.4em);overflow:auto}
+.stage{min-width:0}
+.toolbar{display:flex;gap:.5em;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.6em .7em;margin-bottom:.9em;position:sticky;top:5.2em;z-index:5}
+.note{background:#fff7d6;border:1px solid #f0dc8c;border-radius:10px;padding:.55em .8em;margin-bottom:.8em;font-size:.9em}
+.preview{display:flex;flex-direction:column;align-items:center;gap:1.2em}
+.preview[contenteditable=true] .page{outline:3px dashed #f0b84c;outline-offset:4px}
+@media(max-width:900px){.work{grid-template-columns:1fr}.panel,.toolbar{position:static;max-height:none}}
+
+/* tag picker */
+.tags{display:flex;flex-wrap:wrap;gap:.3em;margin-bottom:.35em}
+.tag{border-radius:20px;padding:.18em .65em;font-size:.82em;background:var(--soft);border:1px solid var(--line);cursor:pointer}
+.tag.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* step rows */
+.step-row{display:flex;gap:.35em;align-items:center;margin:.35em 0}
+.step-row input{flex:1}
+.ic-btn{width:48px;height:44px;justify-content:center;font-size:1.5em;padding:0}
+.ic-btn img{max-width:38px;max-height:38px;object-fit:contain}
+
+/* cards / lists */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1em}
+.card h3{margin:.1em 0 .35em}
+.badge{font-size:.75em;border-radius:20px;padding:.1em .6em;background:var(--soft)}
+.lib-actions{display:flex;gap:.3em;flex-wrap:wrap;margin-top:.7em}
+.split{display:grid;grid-template-columns:300px 1fr;gap:1.1em;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.plist .card{cursor:pointer;margin-bottom:.6em;padding:.7em .9em}
+.plist .card.on{outline:2px solid var(--accent)}
+.ib-row{display:grid;grid-template-columns:44px 1fr 1.2fr auto auto;gap:.35em;align-items:center;margin:.3em 0}
+.ib-prev{font-size:1.6em;text-align:center}.ib-prev img{width:36px;height:36px;object-fit:contain}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1em}
+
+/* modal + toast */
+#modal{position:fixed;inset:0;background:rgba(30,32,48,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:1em}
+.mbox{background:#fff;border-radius:18px;padding:1.3em;max-width:640px;width:100%;max-height:88vh;overflow:auto;position:relative}
+.mclose{position:absolute;top:.6em;right:.6em}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:.35em}
+.pk-grid button{height:52px;justify-content:center;font-size:1.6em;padding:0}
+.pk-grid img{max-width:42px;max-height:42px;object-fit:contain}
+#toast{position:fixed;bottom:1.2em;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6em 1.1em;border-radius:30px;z-index:200;font-size:.95em}
+
+/* ============ WORKSHEET PAGES ============ */
+.page{background:#fff;width:100%;max-width:8.5in;min-height:11in;padding:.55in .6in;box-shadow:0 2px 14px rgba(0,0,0,.09);border-radius:4px;color:#1d1d1d;line-height:1.35}
+.f-atkinson{font-family:'Atkinson Hyperlegible',sans-serif}.f-lexend{font-family:'Lexend',sans-serif}.f-comic{font-family:'Comic Neue','Comic Sans MS',cursive}.f-andika{font-family:'Andika',sans-serif}
+.s-S{font-size:14px}.s-M{font-size:18px}.s-L{font-size:24px}.s-XL{font-size:32px}
+.sp-wide{line-height:1.8;letter-spacing:.03em;word-spacing:.15em}
+.ov-cream{background:#fdf6e3}.ov-blue{background:#e7f0ff}.ov-yellow{background:#fff8c6}.ov-green{background:#e9f6e9}
+.w-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1em}
+.w-head h1{font-size:1.5em;margin:0 0 .3em}
+.w-label{font-size:.6em;border:1.5px solid #888;border-radius:20px;padding:.15em .7em;white-space:nowrap}
+.w-name{display:flex;gap:.5em;align-items:flex-end;margin-bottom:.6em;font-size:.8em}
+.w-name span{flex:1;border-bottom:1.5px solid #444;height:1.2em}
+.w-pg{font-size:.65em;opacity:.65;margin-bottom:.4em}
+.w-dirs{border:2px solid #333;border-radius:12px;padding:.45em .7em;margin:.3em 0 .8em}
+.w-dir{display:flex;align-items:center;gap:.5em;margin:.2em 0}
+.w-dico{font-size:1.5em;line-height:1;min-width:1.3em;text-align:center}
+img.w-dico{height:1.6em;width:1.6em;object-fit:contain}
+.w-bank{border:2px dashed #666;border-radius:12px;padding:.45em .7em;margin:0 0 .9em;display:flex;flex-wrap:wrap;gap:.3em 1.1em;align-items:center}
+.w-bank b{width:100%;font-size:.75em;text-transform:uppercase;letter-spacing:.06em}
+.item{margin:0 0 .8em;padding:.5em .2em;position:relative;break-inside:avoid}
+.item.boxed{border:2px solid #bbb;border-radius:12px;padding:.6em .8em}
+.q{display:flex;gap:.5em;align-items:baseline}
+.num{min-width:1.4em}
+.done-bx{position:absolute;right:.6em;top:.6em}
+.itm-img{max-height:4em;max-width:100%;vertical-align:middle;border-radius:6px}
+mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
+.bx{display:inline-block;width:.95em;height:.95em;border:2.5px solid #333;border-radius:4px;vertical-align:middle;margin-right:.35em;flex:none}
+.r-line{border-bottom:2px solid #555;height:1.9em;margin:0 .3em}
+.r-box{border:3px dashed #999;border-radius:12px;margin:.4em .3em 0}
+.r-trace{font-size:1.7em;letter-spacing:.12em;color:transparent;-webkit-text-stroke:1.3px #8a8f99;border-bottom:2px solid #444;margin:.2em .3em 0;padding:0 .2em;line-height:1.5}
+.r-choices{display:flex;flex-wrap:wrap;gap:.4em 1.6em;margin:.45em 0 0 1.9em}
+.m-check .ch{display:flex;align-items:center}
+.m-point{gap:.6em}.m-point .ch{border:3px solid #333;border-radius:14px;padding:.5em 1em;min-width:3.5em;text-align:center}
+.m-circle .ch{padding:.15em .45em}
+.w-break{break-inside:avoid;margin-top:.4em;text-align:center;border:2px dashed #c9a400;border-radius:12px;padding:.3em;background:#fffbe6;font-size:.6em}
+.empty-msg{opacity:.5;text-align:center;padding:2em;font-size:.8em}
+
+/* ============ VISUAL DIRECTIONS ============ */
+.dirs{color:#1d1d1d}
+.d-title{text-align:center;font-size:1.7em;margin:0 0 .6em}
+.d-step{background:#fff;border:3px solid #333;border-radius:16px;padding:.6em;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;break-inside:avoid}
+.d-ic{line-height:1}.d-ic img{object-fit:contain;display:block}
+.ds-S .d-ic{font-size:44px}.ds-S .d-ic img{height:60px;width:60px}.ds-S .d-txt{font-size:16px}
+.ds-M .d-ic{font-size:70px}.ds-M .d-ic img{height:96px;width:96px}.ds-M .d-txt{font-size:22px}
+.ds-L .d-ic{font-size:110px}.ds-L .d-ic img{height:150px;width:150px}.ds-L .d-txt{font-size:30px}
+.d-txt{font-weight:700;line-height:1.2}
+.d-num{position:absolute;top:.3em;left:.45em;font-size:1em;background:#333;color:#fff;border-radius:50%;width:1.6em;height:1.6em;display:flex;align-items:center;justify-content:center}
+.d-bx{position:absolute;top:.4em;right:.4em;margin:0;width:1.2em;height:1.2em}
+.d-list{display:flex;flex-direction:column;gap:.6em}
+.d-list .d-step{flex-direction:row;justify-content:flex-start;gap:1em;padding:.5em 1.2em .5em 2.6em;text-align:left}
+.d-list .d-num{top:50%;transform:translateY(-50%)}
+.d-list .d-bx{top:50%;transform:translateY(-50%);right:.8em}
+.d-strip{display:flex;align-items:stretch;gap:.4em;flex-wrap:wrap;justify-content:center}
+.d-strip .d-step{flex:1;min-width:120px;max-width:220px}
+.d-arrow{display:flex;align-items:center;font-size:1.8em;opacity:.6}
+.d-grid,.d-one-print{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.7em}
+.d-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.d-cards .d-step{border:2px dashed #777;border-radius:0;aspect-ratio:1;margin:0}
+.d-ft{display:flex;gap:.6em;align-items:stretch;justify-content:center}
+.d-ftcol{flex:1;display:flex;flex-direction:column;max-width:320px}
+.d-ftcol .d-step{flex:1}
+.d-ftlab{text-align:center;font-weight:700;font-size:1.6em;background:#333;color:#fff;border-radius:14px 14px 0 0;padding:.2em}
+.d-ftcol .d-step{border-radius:0 0 16px 16px}
+.d-step.done{opacity:.45}.d-step.done .d-bx::after{content:'✓';position:absolute;inset:-.25em 0 0 .1em;font-size:1.2em;color:#2a9d4b;font-weight:700}
+.d-step.done .d-txt{text-decoration:line-through}
+
+/* ============ SCREEN MODE ============ */
+#screen{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column}
+.sc-top{display:flex;align-items:center;gap:.6em;padding:.6em 1em;background:#fff;border-bottom:1px solid var(--line)}
+.sc-top h2{margin:0;margin-right:auto;font-size:1.3em}
+#scBody{flex:1;overflow:auto;padding:1.5em;display:flex;flex-direction:column;align-items:center}
+#scBody>*{width:100%;max-width:1100px}
+#scBody .d-step{cursor:pointer;user-select:none}
+.sc-nav{display:flex;align-items:center;justify-content:center;gap:1em;margin-top:1.5em}
+.sc-nav button{font-size:1.3em;padding:.5em 1.2em;border-radius:14px}
+.dots{display:flex;gap:.35em}.dots i{width:.8em;height:.8em;border-radius:50%;background:#ccd}.dots i.on{background:var(--accent)}
+.sc-work{background:#fff;border-radius:20px;padding:1.5em 2em;box-shadow:0 2px 14px rgba(0,0,0,.07);font-size:26px}
+.sc-q{font-size:1.5em;font-weight:700;margin:.6em 0;display:flex;gap:.5em}
+.sc-choices{display:flex;flex-wrap:wrap;gap:.6em}
+.sc-ch{font-size:1.2em;padding:.6em 1.3em;border:3px solid #333;border-radius:16px;min-width:4em;justify-content:center}
+.sc-ch.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.sc-write{font-size:1em;min-height:3em}
+.sc-done{text-align:center;font-size:2.4em;padding:1.5em;background:#fff;border-radius:20px}
+.d-one{display:flex;justify-content:center}.d-one .d-step{min-width:min(420px,90%);padding:1.5em}
+.sc-pin{display:flex;gap:.4em;align-items:center}
+.sc-pin input{width:8em}
+
+#printArea{display:none}
+@media print{
+  @page{size:letter;margin:0}
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block}
+  #printArea .page{box-shadow:none;border-radius:0;max-width:none;width:100%;min-height:0;height:auto;padding:.4in .5in;page-break-after:always;break-after:page}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo" id="logo"></div><div><h1 id="siteTitle"></h1><p id="siteSub"></p></div></div>
+  <nav id="nav">
+    <button data-tab="adapt">📝 Adapt Work</button>
+    <button data-tab="dir">🪜 Visual Directions</button>
+    <button data-tab="profiles">👤 Profiles</button>
+    <button data-tab="library">📚 Library</button>
+    <button data-tab="settings">⚙️ Settings</button>
+  </nav>
+  <span id="saved"></span>
+</header>
+
+<main>
+<!-- ADAPT WORK -->
+<section id="tab-adapt" class="tab">
+  <div class="work">
+    <aside class="panel">
+      <div class="row"><button id="aNew">＋ New</button><button id="aDup">⧉ Copy</button><button id="aSave" class="pri">💾 Save to Library</button></div>
+      <div class="fld"><label>Title</label><input id="aTitle" type="text"></div>
+      <div class="fld"><label>Directions <small>one step per line · pictures added from your icon bank</small></label><textarea id="aDirs" rows="3"></textarea></div>
+      <div class="fld"><label>Items <small>one per line</small></label><textarea id="aItems" rows="8"></textarea>
+        <div class="hint">Choices go after <code>|</code> split with <code>;</code> and a <code>*</code> marks the right one: <code>2 + 3 = ? | 4; *5; 7</code><br>Add a picture anywhere: <code>img:https://link-to-picture.png</code></div></div>
+      <div class="fld"><label>Word bank <small>commas</small></label><input id="aBank" type="text"></div>
+      <div class="fld"><label>Tags</label><div id="aTags"></div></div>
+      <h3>Adapt it</h3>
+      <div class="fld"><label>Student profile</label><div class="row"><select id="aProfile"></select><button id="aToProfile" class="sm" title="Save these adaptations to a profile">↪ Save to profile</button></div></div>
+      <div id="aOpts"></div>
+    </aside>
+    <div class="stage">
+      <div class="toolbar">
+        <button id="aPrint" class="pri">🖨️ Print</button>
+        <button id="aVersions">🖨️ Print versions…</button>
+        <button id="aShow">📺 Show on screen</button>
+        <button id="aShare">🔗 Share link</button>
+        <label class="chk" style="margin-left:auto"><input type="checkbox" id="aLive"> ✏️ Edit on the page</label>
+      </div>
+      <div id="aNote" class="note hide">✏️ Click anywhere on the page and type to tweak it for <b>this print only</b>. Turn this off to go back to the live preview (your one-time edits will clear).</div>
+      <div id="aPreview" class="preview"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISUAL DIRECTIONS -->
+<section id="tab-dir" class="tab hide">
+  <div class="work">
+    <aside class="panel">
+      <div class="row"><button id="dNew">＋ New</button><button id="dDup">⧉ Copy</button><button id="dSave" class="pri">💾 Save to Library</button></div>
+      <div class="fld"><label>Title</label><input id="dTitle" type="text"></div>
+      <div class="fld"><label>Start from a template</label><select id="dTpl"></select></div>
+      <div class="fld"><label>Steps <small>tap a picture to change it</small></label><div id="dSteps"></div><button id="dAdd">＋ Add step</button></div>
+      <div class="fld"><label>Tags</label><div id="dTags"></div></div>
+      <h3>Layout</h3>
+      <div id="dOpts"></div>
+    </aside>
+    <div class="stage">
+      <div class="toolbar">
+        <button id="dPrint" class="pri">🖨️ Print</button>
+        <button id="dShow">📺 Show on screen</button>
+        <button id="dShare">🔗 Share link</button>
+        <label class="chk" style="margin-left:auto"><input type="checkbox" id="dLive"> ✏️ Edit on the page</label>
+      </div>
+      <div id="dNote" class="note hide">✏️ Click and type on the page to tweak it for <b>this print only</b>. Turn this off to go back to the live preview.</div>
+      <div id="dPreview" class="preview"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILES -->
+<section id="tab-profiles" class="tab hide">
+  <div class="split">
+    <div>
+      <div class="row" style="margin-bottom:.7em"><button id="pAdd" class="pri">＋ New profile</button></div>
+      <div id="pList" class="plist"></div>
+      <p class="hint">🔒 Profiles save on this device only. Use initials or a nickname, not full names.</p>
+    </div>
+    <div class="card" id="pEdit"></div>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section id="tab-library" class="tab hide">
+  <div class="row" style="margin-bottom:.8em">
+    <input id="lSearch" type="text" placeholder="Search titles and tags…" style="max-width:340px">
+    <div class="seg" id="lType"><button data-v="all" class="on">All</button><button data-v="adapt">📝 Work</button><button data-v="dir">🪜 Directions</button></div>
+  </div>
+  <div class="tags" id="lTags"></div>
+  <div id="lList" class="cards"></div>
+  <div class="note" style="margin-top:1.2em">💾 <b>How saving works:</b> everything saves automatically in <b>this browser on this device</b>. To move it to another computer (or keep a safe copy), go to ⚙️ Settings → <b>Download backup</b>, then <b>Load backup</b> on the other computer.</div>
+</section>
+
+<!-- SETTINGS -->
+<section id="tab-settings" class="tab hide">
+  <div class="sgrid">
+    <div class="card">
+      <h2>🎨 Look</h2>
+      <div class="fld"><label>Site title</label><input type="text" data-s="title"></div>
+      <div class="fld"><label>Subtitle</label><input type="text" data-s="subtitle"></div>
+      <div class="fld"><label>Logo <small>emoji or picture link</small></label><div class="row"><input type="text" data-s="logo"><label class="btn sm">📷 Upload<input type="file" accept="image/*" id="logoFile" hidden></label></div></div>
+      <div class="row">
+        <label class="fld">Accent <input type="color" data-s="accent"></label>
+        <label class="fld">Text <input type="color" data-s="ink"></label>
+        <label class="fld">Background <input type="color" data-s="bg"></label>
+      </div>
+      <div class="fld"><label>Default font for new work</label><select data-s="font"><option value="atkinson">Clear (Atkinson Hyperlegible)</option><option value="lexend">Lexend</option><option value="comic">Comic</option><option value="andika">Print "a" (Andika)</option></select></div>
+      <h3>Tabs to show</h3>
+      <label class="chk"><input type="checkbox" data-tabchk="adapt"> 📝 Adapt Work</label>
+      <label class="chk"><input type="checkbox" data-tabchk="dir"> 🪜 Visual Directions</label>
+      <label class="chk"><input type="checkbox" data-tabchk="profiles"> 👤 Profiles</label>
+      <label class="chk"><input type="checkbox" data-tabchk="library"> 📚 Library</label>
+      <h3>🔒 Staff PIN</h3>
+      <div class="fld"><input type="text" data-s="pin" placeholder="Leave blank for no PIN" inputmode="numeric"><div class="hint">If set, students need it to leave “Show on screen”.</div></div>
+    </div>
+    <div class="card">
+      <h2>🖼️ Icon bank</h2>
+      <p class="hint" style="margin-top:0">One place for every picture on the site. When a direction or step contains the <b>word</b>, it gets that <b>picture</b>. Use an emoji, paste a picture link, or upload one.</p>
+      <div class="row"><input type="text" id="ibFilter" placeholder="Find a word…"><button id="ibAdd" class="pri sm">＋ Add</button><button id="ibReset" class="sm">↺ Defaults</button></div>
+      <div id="ibList" style="max-height:520px;overflow:auto;margin-top:.5em"></div>
+    </div>
+    <div class="card">
+      <h2>💾 Data</h2>
+      <p class="hint" style="margin-top:0">Saves automatically in this browser. Backups move everything (library, profiles, icons, look) to another computer.</p>
+      <div class="row"><button id="exportBtn" class="pri">⬇️ Download backup</button><label class="btn">⬆️ Load backup<input type="file" accept=".json,application/json" id="importFile" hidden></label></div>
+      <h3>Start over</h3>
+      <div class="row"><button id="blankBtn">🧹 Start blank</button><button id="sampleBtn">✨ Load examples</button></div>
+      <div class="hint">“Start blank” clears this browser’s library, profiles and drafts (icons and look stay). Download a backup first if you want to keep anything.</div>
+      <h3>Linking from Teacher Dash</h3>
+      <div class="hint">Use <b>🔗 Share link → Student screen link</b> on any work or directions, and paste it into a Teacher Dash link card or a QR code.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="screen" class="hide">
+  <div class="sc-top"><h2 id="scTitle"></h2><button id="scFull">⛶ Full screen</button><span id="scPinBox" class="sc-pin hide"><input type="password" id="scPin" placeholder="Staff PIN" inputmode="numeric"><button id="scPinGo" class="pri">OK</button></span><button id="scExit">✕ Exit</button></div>
+  <div id="scBody"></div>
+</div>
+<div id="modal" class="hide"><div class="mbox"><button class="mclose sm" id="mClose">✕</button><div id="mBody"></div></div></div>
+<div id="toast" class="hide"></div>
+<div id="printArea"></div>
+
+<script>
+/* ===================== Adapt Studio ===================== */
+const KEY='adaptStudio.v1';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+const ADAPT_OPTS={size:'M',perPage:0,response:'write',space:'M',maxChoices:0,spacing:'normal',font:'atkinson',overlay:'none',highlight:'',dirIcons:true,repeatDirs:true,wordBank:true,numbers:true,boxes:true,checks:false,nameLine:true,breakCard:false};
+const DIR_OPTS={layout:'list',size:'M',textPos:'below',font:'atkinson',numbers:true,checks:true};
+const FONTS=[['atkinson','Clear'],['lexend','Lexend'],['comic','Comic'],['andika','Print a']];
+const ADAPT_UI=[
+ ['size','Text size','seg',[['S','Small'],['M','Medium'],['L','Large'],['XL','X-Large']]],
+ ['perPage','Items per page','seg',[[0,'All'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[6,'6']]],
+ ['response','Answer by','seg',[['write','Write'],['circle','Circle'],['check','Check box'],['point','Point / touch'],['trace','Trace']]],
+ ['space','Answer space','seg',[['S','Small'],['M','Medium'],['L','Large']]],
+ ['maxChoices','Choices shown','seg',[[0,'All'],[2,'2'],[3,'3'],[4,'4']]],
+ ['spacing','Spacing','seg',[['normal','Normal'],['wide','Wide']]],
+ ['font','Font','seg',FONTS],
+ ['overlay','Paper color','seg',[['none','White'],['cream','Cream'],['blue','Blue'],['yellow','Yellow'],['green','Green']]],
+ ['highlight','Highlight words (commas)','text'],
+ ['dirIcons','Pictures on directions','chk'],['repeatDirs','Repeat directions on every page','chk'],['wordBank','Show word bank','chk'],
+ ['numbers','Number items','chk'],['boxes','Box around each item','chk'],['checks','“Done” box on each item','chk'],
+ ['nameLine','Name & date line','chk'],['breakCard','Break reminder between pages','chk']
+];
+const DIR_UI=[
+ ['layout','Layout','seg',[['list','List'],['strip','Strip'],['grid','Grid'],['firstthen','First-Then'],['one','One at a time'],['cards','Cut-out cards']]],
+ ['size','Size','seg',[['S','Small'],['M','Medium'],['L','Large']]],
+ ['textPos','Words','seg',[['below','Below'],['above','Above'],['none','Pictures only']]],
+ ['font','Font','seg',FONTS],
+ ['numbers','Number the steps','chk'],['checks','Check-off boxes','chk']
+];
+const DEFAULT_ICONS=[['raise hand','✋'],['turn in','📥'],['hand in','📥'],['line up','🚶'],['wash','🧼'],['write','✏️'],['trace','✍️'],['read','📖'],['cut','✂️'],['glue','🧴'],['color','🖍️'],['circle','⭕'],['draw','🎨'],['name','🏷️'],['count','🔢'],['add','➕'],['subtract','➖'],['match','🔗'],['listen','👂'],['look','👀'],['point','👉'],['touch','👆'],['sit','🪑'],['quiet','🤫'],['wait','⏳'],['clean','🧹'],['check','✅'],['finish','🏁'],['done','🏁'],['break','🛋️'],['ask','🙋'],['help','🙋'],['get','🎒'],['backpack','🎒'],['folder','📂'],['open','📂'],['think','💭'],['say','🗣️'],['talk','🗣️'],['sort','🗂️'],['choose','👆'],['pick','👆'],['fold','📄'],['paper','📄'],['timer','⏲️'],['eat','🍎'],['snack','🍎'],['lunch','🥪'],['drink','🥤'],['bathroom','🚻'],['toilet','🚽'],['flush','🚽'],['water','🚰'],['soap','🧼'],['rinse','💦'],['dry','🧻'],['scrub','🙌'],['computer','💻'],['ipad','📱'],['tablet','📱'],['put','📦'],['walk','🚶'],['hands','🙌'],['pencil','✏️'],['book','📖'],['math','🔢'],['spell','🔤'],['letter','🔤'],['word','🔤'],['picture','🖼️'],['clap','👏'],['breathe','🌬️'],['calm','😌'],['stop','🛑'],['play','🧸'],['coat','🧥'],['shoes','👟'],['bus','🚌'],['home','🏠'],['music','🎵'],['do the work','📝'],['work','📝'],['task','📝'],['hang','🪝'],['go','➡️']];
+const DIR_TEMPLATES=[
+ ['Worksheet routine',['Write your name','Read the directions','Do the work','Check your work','Turn in your work']],
+ ['Independent work',['Get your folder','Do 3 tasks','Raise hand for help','Put folder away','Choose a break']],
+ ['Cut & glue',['Cut on the lines','Put the pieces in order','Glue them down','Clean up scraps']],
+ ['Wash hands',['Turn on the water','Wet your hands','Get soap','Scrub 20 seconds','Rinse','Dry your hands']],
+ ['Arrival',['Hang up backpack','Put folder in the bin','Eat breakfast','Read a book']],
+ ['Calm down',['Stop','Breathe 5 times','Count to 10','Choose a calm tool','Go back to work']],
+ ['Bathroom',['Go to the bathroom','Use the toilet','Flush','Wash hands','Walk back to class']]
+];
+const EXTRA_EMOJI='😀 😊 😢 😡 😴 🤔 👍 👎 👋 ✋ 🙌 👏 🧠 ❤️ ⭐ 🌟 ✅ ❌ ⚠️ 🛑 🟢 🔴 🟡 🔵 ⏰ 📅 🏫 🏠 🚌 🚗 🍽️ 🥪 🥤 🧃 🎵 🎧 📚 📝 🧩 🎲 🧸 ⚽ 🏀 🛝 🌳 ☀️ 🌧️ ❄️ 🧥 👟 🎒 🧻 🚽 🪥 💤 🔇 🔊 👩‍🏫 👨‍🏫 💬 ✨ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣'.split(' ');
+
+function blankAdapt(sample){
+  const d={id:null,type:'adapt',title:'',directions:'',items:'',wordBank:'',tags:[],profileId:'',opts:{...ADAPT_OPTS,font:(S&&S.settings.font)||'atkinson'}};
+  if(sample)Object.assign(d,{title:'Adding Within 10',directions:'Read each problem.\nCircle the answer.\nCheck your work.',items:'2 + 3 = ? | 4; *5; 7; 8\n1 + 6 = ? | *7; 5; 9; 3\n4 + 4 = ? | 6; 9; *8; 2\n5 + 2 = ? | 3; *7; 10; 6\n3 + 0 = ? | *3; 0; 30; 4\n6 + 3 = ? | 8; 10; *9; 5',tags:['math'],opts:{...ADAPT_OPTS,response:'circle'}});
+  return d;
+}
+function blankDir(sample){
+  const d={id:null,type:'dir',title:'',steps:[{icon:'',text:''},{icon:'',text:''},{icon:'',text:''}],tags:[],opts:{...DIR_OPTS,font:(S&&S.settings.font)||'atkinson'}};
+  if(sample)Object.assign(d,{title:'Independent Work',steps:DIR_TEMPLATES[1][1].map(t=>({icon:'',text:t})),tags:['routines']});
+  return d;
+}
+function starterProfiles(){return[
+ {id:uid(),name:'Big & Chunked',label:'BC',notes:'Large print, 2 per page, fewer choices, breaks.',opts:{...ADAPT_OPTS,size:'XL',perPage:2,response:'circle',space:'L',maxChoices:2,spacing:'wide',breakCard:true}},
+ {id:uid(),name:'Point & Choose',label:'PC',notes:'Touch/point answers, 3 per page.',opts:{...ADAPT_OPTS,size:'L',perPage:3,response:'point',maxChoices:3,checks:true}},
+ {id:uid(),name:'Standard + Supports',label:'SS',notes:'All items, word bank and highlighted key words.',opts:{...ADAPT_OPTS,size:'M',response:'write'}}
+];}
+function defaults(sample=true){return{
+  settings:{title:'Adapt Studio',subtitle:'Adapt any work · Build visual directions',logo:'🧩',accent:'#5b7fd6',ink:'#2b2d42',bg:'#f6f4ef',font:'atkinson',pin:'',tabs:{adapt:true,dir:true,profiles:true,library:true}},
+  icons:DEFAULT_ICONS.map(([w,i])=>({w,i})),
+  profiles:sample?starterProfiles():[],library:[],
+  curA:blankAdapt(sample),curD:blankDir(sample),tab:'adapt'}}
+
+let S=null;
+function load(){let d=defaults();try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);d={...d,...p,settings:{...d.settings,...(p.settings||{}),tabs:{...d.settings.tabs,...((p.settings||{}).tabs||{})}}}}}catch(e){}
+  d.curA.opts={...ADAPT_OPTS,...d.curA.opts};d.curD.opts={...DIR_OPTS,...d.curD.opts};return d}
+let saveT;
+function save(){clearTimeout(saveT);$('#saved').textContent='Saving…';saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('#saved').textContent='✓ Saved on this device'}catch(e){$('#saved').textContent='⚠️ Not saved';toast('Storage is full or blocked — download a backup and remove some uploaded pictures.')}},300)}
+
+/* ---------- helpers ---------- */
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.add('hide'),2800)}
+function modal(html){$('#mBody').innerHTML=html;$('#modal').classList.remove('hide');return $('#mBody')}
+function closeModal(){$('#modal').classList.add('hide')}
+const isImg=v=>/^(https?:|data:)/.test(v||'');
+function iconHTML(ic,cls=''){if(!ic)return'';return isImg(ic)?`<img class="${cls}" src="${esc(ic)}" alt="">`:`<span class="${cls}">${esc(ic)}</span>`}
+function iconFor(text){
+  const t=' '+String(text||'').toLowerCase();let best=null;
+  for(const x of S.icons){if(!x.w||!x.i)continue;const m=t.match(new RegExp('[^a-z0-9]'+reEsc(x.w.toLowerCase())));if(m){const sc=[m.index,-x.w.length];if(!best||sc[0]<best.sc[0]||(sc[0]===best.sc[0]&&sc[1]<best.sc[1]))best={sc,i:x.i}}}
+  return best?best.i:'';
+}
+function rich(s,hl=[]){
+  return String(s||'').split(/(img:\S+)/).map(p=>{
+    if(p.startsWith('img:'))return `<img class="itm-img" src="${esc(p.slice(4))}" alt="">`;
+    let h=esc(p);hl.forEach(w=>{h=h.replace(new RegExp('(^|[^\\w])('+reEsc(esc(w))+')(?=[^\\w]|$)','gi'),'$1<mark>$2</mark>')});return h;
+  }).join('');
+}
+function parseItems(t){return String(t||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const ix=l.indexOf('|');const q=ix<0?l:l.slice(0,ix);const c=ix<0?'':l.slice(ix+1);
+  return{q:q.trim(),choices:c.split(';').map(x=>x.trim()).filter(Boolean).map(x=>({t:x.replace(/^\*/,'').trim(),ok:x.startsWith('*')}))}})}
+function reduceChoices(ch,max){if(!max||ch.length<=max)return ch;const keep=new Set(ch.filter(c=>c.ok));for(const c of ch){if(keep.size>=max)break;keep.add(c)}return ch.filter(c=>keep.has(c))}
+function fileToIcon(file,cb){const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const m=260,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);let u=c.toDataURL('image/webp',.85);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/png');cb(u)};img.src=r.result};r.readAsDataURL(file)}
+function allTags(){const s=new Set();S.library.forEach(d=>(d.tags||[]).forEach(t=>s.add(t)));[S.curA,S.curD].forEach(d=>(d.tags||[]).forEach(t=>s.add(t)));return[...s].sort((a,b)=>a.localeCompare(b))}
+
+/* ---------- option builder (shared by editors + profiles) ---------- */
+function buildOpts(el,ui,get,set){
+  el.innerHTML=ui.map(([k,lab,type,opts])=>{
+    if(type==='seg')return `<div class="fld"><label>${lab}</label><div class="seg" data-k="${k}">${opts.map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join('')}</div></div>`;
+    if(type==='text')return `<div class="fld"><label>${lab}</label><input type="text" data-k="${k}"></div>`;
+    return `<label class="chk"><input type="checkbox" data-k="${k}"> ${lab}</label>`;
+  }).join('');
+  el.sync=()=>{const o=get();$$('.seg',el).forEach(s=>$$('button',s).forEach(b=>b.classList.toggle('on',String(o[s.dataset.k])===b.dataset.v)));$$('input[data-k]',el).forEach(i=>{if(i.type==='checkbox')i.checked=!!o[i.dataset.k];else if(document.activeElement!==i)i.value=o[i.dataset.k]??''})};
+  el.onclick=e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentNode.dataset.k;const opt=ui.find(u=>u[0]===k)[3].find(x=>String(x[0])===b.dataset.v);set(k,opt[0]);el.sync()};
+  el.oninput=e=>{const i=e.target.closest('input[data-k]');if(i&&i.type!=='checkbox')set(i.dataset.k,i.value)};
+  el.onchange=e=>{const i=e.target.closest('input[data-k]');if(i&&i.type==='checkbox')set(i.dataset.k,i.checked)};
+  el.sync();
+}
+/* ---------- tag picker (pick existing, add new) ---------- */
+function tagPicker(el,doc,onChange){
+  const draw=()=>{const sel=new Set(doc().tags||[]);const all=[...new Set([...allTags(),...sel])].sort();
+    el.innerHTML=`<div class="tags">${all.map(t=>`<span class="tag ${sel.has(t)?'on':''}" data-t="${esc(t)}">${sel.has(t)?'✓ ':''}${esc(t)}</span>`).join('')||'<span class="hint">No tags yet</span>'}</div><div class="row"><input type="text" placeholder="New tag…" class="tagIn"><button class="sm tagAdd">＋</button></div>`};
+  const add=()=>{const i=$('.tagIn',el);const v=i.value.trim().toLowerCase();if(!v)return;const d=doc();d.tags=[...new Set([...(d.tags||[]),v])];onChange();draw()};
+  el.onclick=e=>{const t=e.target.closest('.tag');if(t){const d=doc();const v=t.dataset.t;d.tags=(d.tags||[]).includes(v)?d.tags.filter(x=>x!==v):[...(d.tags||[]),v];onChange();draw()}if(e.target.closest('.tagAdd'))add()};
+  el.onkeydown=e=>{if(e.key==='Enter'&&e.target.classList.contains('tagIn')){e.preventDefault();add()}};
+  el.draw=draw;draw();
+}
+
+/* ===================== RENDER: adapted work ===================== */
+function renderItem(it,n,o,hl){
+  const ch=reduceChoices(it.choices,+o.maxChoices);const sp={S:1,M:2,L:3}[o.space]||2;let resp='';
+  if(o.response==='trace'){const t=(it.choices.find(c=>c.ok)||{}).t||it.q;resp=`<div class="r-trace">${esc(t)}</div>`}
+  else if(ch.length){const m=['check','point'].includes(o.response)?o.response:'circle';
+    resp=`<div class="r-choices m-${m}">${ch.map(c=>`<span class="ch">${m==='check'?'<i class="bx"></i>':''}${rich(c.t,hl)}</span>`).join('')}</div>`}
+  else if(o.response==='point'||o.response==='check')resp=`<div class="r-box" style="height:${sp*2}em"></div>`;
+  else resp=Array.from({length:sp},()=>'<div class="r-line"></div>').join('');
+  return `<div class="item ${o.boxes?'boxed':''}">${o.checks?'<i class="bx done-bx"></i>':''}<div class="q">${o.numbers?`<b class="num">${n}.</b>`:''}<span>${rich(it.q,hl)}</span></div>${resp}</div>`;
+}
+function renderWork(doc,opts,label=''){
+  const o={...ADAPT_OPTS,...opts};const items=parseItems(doc.items);
+  const per=+o.perPage||items.length||1;const chunks=[];
+  for(let i=0;i<Math.max(items.length,1);i+=per)chunks.push(items.slice(i,i+per));
+  const hl=String(o.highlight||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const dirs=String(doc.directions||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  const bank=String(doc.wordBank||'').split(',').map(s=>s.trim()).filter(Boolean);
+  let n=0;
+  return chunks.map((ch,pi)=>{
+    const head=`<div class="w-head"><h1>${rich(doc.title||'Untitled',hl)}</h1>${label?`<span class="w-label">${esc(label)}</span>`:''}</div>`+
+      (o.nameLine?'<div class="w-name">Name:<span></span>Date:<span style="flex:.5"></span></div>':'')+
+      (chunks.length>1?`<div class="w-pg">Page ${pi+1} of ${chunks.length}</div>`:'');
+    const dirH=dirs.length&&(pi===0||o.repeatDirs)?`<div class="w-dirs">${dirs.map((d,i)=>`<div class="w-dir">${o.dirIcons?iconHTML(iconFor(d)||'⭐','w-dico'):''}<span>${dirs.length>1?`<b>${i+1}.</b> `:''}${rich(d,hl)}</span></div>`).join('')}</div>`:'';
+    const bankH=o.wordBank&&bank.length?`<div class="w-bank"><b>Word bank</b>${bank.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:'';
+    const itemsH=ch.length?ch.map(it=>renderItem(it,++n,o,hl)).join(''):'<div class="empty-msg">Type items on the left to see them here.</div>';
+    const brk=o.breakCard&&pi<chunks.length-1?'<div class="w-break">⭐ Great work! Take a break, then turn the page ➡️</div>':'';
+    return `<div class="page ov-${o.overlay} f-${o.font} s-${o.size} sp-${o.spacing}">${head}${dirH}${bankH}<div class="w-items">${itemsH}</div>${brk}</div>`;
+  }).join('');
+}
+
+/* ===================== RENDER: visual directions ===================== */
+function dSteps(doc){return(doc.steps||[]).filter(s=>(s.text||'').trim()||s.icon)}
+function stepCard(s,i,o,done){
+  const txt=o.textPos==='none'?'':`<div class="d-txt">${esc(s.text)}</div>`;
+  return `<div class="d-step ${done&&done.has(i)?'done':''}" data-i="${i}">${o.checks?'<i class="bx d-bx"></i>':''}${o.numbers?`<b class="d-num">${i+1}</b>`:''}${o.textPos==='above'?txt:''}<div class="d-ic">${iconHTML(s.icon||iconFor(s.text)||'⭐')}</div>${o.textPos!=='above'?txt:''}</div>`;
+}
+function renderDir(doc,{screen=false,done=null,idx=0}={}){
+  const o={...DIR_OPTS,...doc.opts};const st=dSteps(doc);let body;
+  if(!st.length)body='<div class="empty-msg">Add steps on the left.</div>';
+  else if(o.layout==='firstthen'){const labs=['First','Then','Next'];body=`<div class="d-ft">${st.slice(0,3).map((s,i)=>`<div class="d-ftcol"><div class="d-ftlab">${labs[i]}</div>${stepCard(s,i,o,done)}</div>`).join('<div class="d-arrow">➜</div>')}</div>`}
+  else if(o.layout==='one'&&screen){const i=Math.min(idx,st.length-1);body=`<div class="d-one">${stepCard(st[i],i,o,done)}</div><div class="sc-nav"><button data-nav="-1">◀ Back</button><span class="dots">${st.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</span><button data-nav="1">Next ▶</button></div>`}
+  else{const lay=o.layout==='one'?'grid':o.layout;body=`<div class="d-${lay}">${st.map((s,i)=>stepCard(s,i,o,done)).join(lay==='strip'?'<div class="d-arrow">➜</div>':'')}</div>`}
+  return `<div class="dirs ds-${o.size} f-${o.font}">${doc.title?`<h1 class="d-title">${esc(doc.title)}</h1>`:''}${body}</div>`;
+}
+
+/* ===================== TABS / THEME ===================== */
+function applyTheme(){
+  const s=S.settings,r=document.documentElement.style;
+  r.setProperty('--accent',s.accent);r.setProperty('--ink',s.ink);r.setProperty('--bg',s.bg);
+  $('#siteTitle').textContent=s.title;$('#siteSub').textContent=s.subtitle;document.title=s.title||'Adapt Studio';
+  $('#logo').innerHTML=iconHTML(s.logo);
+  $$('#nav button').forEach(b=>{const t=b.dataset.tab;b.classList.toggle('hide',t!=='settings'&&!s.tabs[t])});
+  if(S.tab!=='settings'&&!s.tabs[S.tab])showTab(Object.keys(s.tabs).find(k=>s.tabs[k])||'settings');
+}
+function showTab(t){S.tab=t;$$('.tab').forEach(x=>x.classList.toggle('hide',x.id!=='tab-'+t));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  if(t==='library')drawLibrary();if(t==='profiles')drawProfiles();if(t==='settings')fillSettings();if(t==='adapt')fillAdapt();if(t==='dir')fillDir();save()}
+
+/* ===================== ADAPT TAB ===================== */
+const aMap={aTitle:'title',aDirs:'directions',aItems:'items',aBank:'wordBank'};
+let aT;function renderA(){clearTimeout(aT);aT=setTimeout(()=>{if(!$('#aLive').checked)$('#aPreview').innerHTML=renderWork(S.curA,S.curA.opts)},120)}
+function changedA(){save();renderA()}
+function profileOptions(sel){return `<option value="">— Custom (no profile) —</option>`+S.profiles.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.name)}${p.label?` (${esc(p.label)})`:''}</option>`).join('')}
+function fillAdapt(){
+  Object.entries(aMap).forEach(([id,k])=>$('#'+id).value=S.curA[k]||'');
+  $('#aProfile').innerHTML=profileOptions(S.curA.profileId);
+  $('#aOpts').sync();$('#aTags').draw();renderA();
+}
+function initAdapt(){
+  Object.entries(aMap).forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{S.curA[k]=e.target.value;changedA()}));
+  buildOpts($('#aOpts'),ADAPT_UI,()=>S.curA.opts,(k,v)=>{S.curA.opts[k]=v;changedA()});
+  tagPicker($('#aTags'),()=>S.curA,save);
+  $('#aProfile').onchange=e=>{const p=S.profiles.find(x=>x.id===e.target.value);S.curA.profileId=e.target.value;if(p)S.curA.opts={...ADAPT_OPTS,...clone(p.opts)};$('#aOpts').sync();changedA()};
+  $('#aToProfile').onclick=()=>{let p=S.profiles.find(x=>x.id===S.curA.profileId);
+    if(p){if(!confirm(`Update the “${p.name}” profile with these adaptations?`))return;p.opts=clone(S.curA.opts)}
+    else{const name=prompt('Name for the new profile (initials or a nickname):');if(!name)return;p={id:uid(),name,label:name.slice(0,3).toUpperCase(),notes:'',opts:clone(S.curA.opts)};S.profiles.push(p);S.curA.profileId=p.id}
+    $('#aProfile').innerHTML=profileOptions(S.curA.profileId);save();toast('Profile saved ✓')};
+  $('#aNew').onclick=()=>{S.curA=blankAdapt(false);fillAdapt();save()};
+  $('#aDup').onclick=()=>{S.curA=clone(S.curA);S.curA.id=null;S.curA.title=(S.curA.title||'Untitled')+' (copy)';fillAdapt();save();toast('Copy made — Save to Library to keep it')};
+  $('#aSave').onclick=()=>saveToLib(S.curA);
+  $('#aPrint').onclick=()=>doPrint($('#aLive').checked?$('#aPreview').innerHTML:renderWork(S.curA,S.curA.opts));
+  $('#aVersions').onclick=versionsModal;
+  $('#aShow').onclick=()=>openScreen(clone(S.curA));
+  $('#aShare').onclick=()=>shareModal(S.curA);
+  $('#aLive').onchange=e=>{$('#aPreview').contentEditable=e.target.checked;$('#aNote').classList.toggle('hide',!e.target.checked);if(!e.target.checked){$('#aPreview').innerHTML=renderWork(S.curA,S.curA.opts)}};
+}
+function versionsModal(){
+  const b=modal(`<h2>🖨️ Print versions</h2><p class="hint">Prints this work once for each profile you pick, labeled in the corner.</p>
+   <label class="chk"><input type="checkbox" value="__cur" checked> Current settings (no label)</label>
+   ${S.profiles.map(p=>`<label class="chk"><input type="checkbox" value="${p.id}"> ${esc(p.name)} ${p.label?`<span class="badge">${esc(p.label)}</span>`:''}</label>`).join('')||'<p class="hint">No profiles yet — make some in 👤 Profiles.</p>'}
+   <div class="row" style="margin-top:1em"><button class="pri" id="vGo">🖨️ Print selected</button></div>`);
+  $('#vGo',b).onclick=()=>{const html=$$('input:checked',b).map(i=>{if(i.value==='__cur')return renderWork(S.curA,S.curA.opts);const p=S.profiles.find(x=>x.id===i.value);return renderWork(S.curA,p.opts,p.label||p.name)}).join('');closeModal();if(html)doPrint(html)};
+}
+
+/* ===================== DIRECTIONS TAB ===================== */
+let dT;function renderD(){clearTimeout(dT);dT=setTimeout(()=>{if(!$('#dLive').checked)$('#dPreview').innerHTML=dirPage(S.curD)},120)}
+function dirPage(d){return `<div class="page">${renderDir(d)}</div>`}
+function changedD(){save();renderD()}
+function drawSteps(){
+  $('#dSteps').innerHTML=S.curD.steps.map((s,i)=>`<div class="step-row" data-i="${i}"><button class="ic-btn" data-act="icon" title="Change picture">${iconHTML(s.icon||iconFor(s.text)||'⭐')}</button><input type="text" data-act="text" value="${esc(s.text)}" placeholder="Step ${i+1}"><button class="sm" data-act="up" title="Move up">↑</button><button class="sm" data-act="down" title="Move down">↓</button><button class="sm" data-act="del" title="Remove">✕</button></div>`).join('');
+}
+function fillDir(){$('#dTitle').value=S.curD.title||'';drawSteps();$('#dOpts').sync();$('#dTags').draw();renderD()}
+function initDir(){
+  $('#dTpl').innerHTML='<option value="">Choose a template…</option>'+DIR_TEMPLATES.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('');
+  $('#dTpl').onchange=e=>{if(e.target.value==='')return;const t=DIR_TEMPLATES[+e.target.value];
+    if(dSteps(S.curD).length&&!confirm('Replace the current steps with this template?')){e.target.value='';return}
+    S.curD.title=t[0];S.curD.steps=t[1].map(x=>({icon:'',text:x}));e.target.value='';fillDir();save()};
+  $('#dTitle').oninput=e=>{S.curD.title=e.target.value;changedD()};
+  $('#dSteps').addEventListener('input',e=>{const r=e.target.closest('.step-row');if(!r)return;const s=S.curD.steps[+r.dataset.i];s.text=e.target.value;$('.ic-btn',r).innerHTML=iconHTML(s.icon||iconFor(s.text)||'⭐');changedD()});
+  $('#dSteps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.step-row');const i=+r.dataset.i;const st=S.curD.steps;
+    const a=b.dataset.act;
+    if(a==='icon')return openPicker(st[i].icon,v=>{st[i].icon=v;drawSteps();changedD()});
+    if(a==='del')st.splice(i,1);
+    if(a==='up'&&i>0)[st[i-1],st[i]]=[st[i],st[i-1]];
+    if(a==='down'&&i<st.length-1)[st[i+1],st[i]]=[st[i],st[i+1]];
+    drawSteps();changedD()});
+  $('#dAdd').onclick=()=>{S.curD.steps.push({icon:'',text:''});drawSteps();$$('#dSteps input').pop().focus();save()};
+  buildOpts($('#dOpts'),DIR_UI,()=>S.curD.opts,(k,v)=>{S.curD.opts[k]=v;changedD()});
+  tagPicker($('#dTags'),()=>S.curD,save);
+  $('#dNew').onclick=()=>{S.curD=blankDir(false);fillDir();save()};
+  $('#dDup').onclick=()=>{S.curD=clone(S.curD);S.curD.id=null;S.curD.title=(S.curD.title||'Untitled')+' (copy)';fillDir();save();toast('Copy made — Save to Library to keep it')};
+  $('#dSave').onclick=()=>saveToLib(S.curD);
+  $('#dPrint').onclick=()=>doPrint($('#dLive').checked?$('#dPreview').innerHTML:dirPage(S.curD));
+  $('#dShow').onclick=()=>openScreen(clone(S.curD));
+  $('#dShare').onclick=()=>shareModal(S.curD);
+  $('#dLive').onchange=e=>{$('#dPreview').contentEditable=e.target.checked;$('#dNote').classList.toggle('hide',!e.target.checked);if(!e.target.checked)$('#dPreview').innerHTML=dirPage(S.curD)};
+}
+function openPicker(cur,cb){
+  const b=modal(`<h2>Choose a picture</h2>
+   <div class="row"><input type="text" id="pkIn" placeholder="Paste an emoji or a picture link" value="${cur&&!cur.startsWith('data:')?esc(cur):''}"><button id="pkUse" class="pri">Use</button></div>
+   <div class="row" style="margin-top:.5em"><label class="btn">📷 Upload a picture<input type="file" accept="image/*" id="pkFile" hidden></label><button id="pkAuto">✨ Match from the words</button></div>
+   <h4>Your icon bank</h4><div class="pk-grid">${S.icons.filter(x=>x.i).map(x=>`<button data-ic="${esc(x.i)}" title="${esc(x.w)}">${iconHTML(x.i)}</button>`).join('')}</div>
+   <h4>More</h4><div class="pk-grid">${EXTRA_EMOJI.map(e=>`<button data-ic="${e}">${e}</button>`).join('')}</div>`);
+  const done=v=>{closeModal();cb(v)};
+  $('#pkUse',b).onclick=()=>done($('#pkIn',b).value.trim());
+  $('#pkAuto',b).onclick=()=>done('');
+  $('#pkFile',b).onchange=e=>{const f=e.target.files[0];if(f)fileToIcon(f,done)};
+  $$('.pk-grid button',b).forEach(x=>x.onclick=()=>done(x.dataset.ic));
+}
+
+/* ===================== LIBRARY ===================== */
+function saveToLib(doc){
+  if(!doc.title)doc.title=prompt('Give it a title:','Untitled')||'Untitled';
+  doc.updated=Date.now();
+  if(!doc.id)doc.id=uid();
+  const ix=S.library.findIndex(x=>x.id===doc.id);
+  if(ix>=0)S.library[ix]=clone(doc);else S.library.unshift(clone(doc));
+  save();toast('Saved to Library ✓');if(doc.type==='adapt')$('#aTitle').value=doc.title;else $('#dTitle').value=doc.title;
+}
+let libType='all',libTag='';
+function drawLibrary(){
+  const q=$('#lSearch').value.trim().toLowerCase();
+  const tags=[...new Set(S.library.flatMap(d=>d.tags||[]))].sort();
+  $('#lTags').innerHTML=tags.map(t=>`<span class="tag ${t===libTag?'on':''}" data-t="${esc(t)}">${esc(t)}</span>`).join('');
+  const list=S.library.filter(d=>(libType==='all'||d.type===libType)&&(!libTag||(d.tags||[]).includes(libTag))&&(!q||(d.title+' '+(d.tags||[]).join(' ')).toLowerCase().includes(q)));
+  $('#lList').innerHTML=list.map(d=>`<div class="card" data-id="${d.id}"><span class="badge">${d.type==='adapt'?'📝 Work':'🪜 Directions'}</span>
+    <h3>${esc(d.title||'Untitled')}</h3><div class="tags">${(d.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div class="hint">${d.type==='adapt'?parseItems(d.items).length+' items':dSteps(d).length+' steps'} · ${d.updated?new Date(d.updated).toLocaleDateString():''}</div>
+    <div class="lib-actions"><button class="sm pri" data-a="open">✏️ Open</button><button class="sm" data-a="print">🖨️</button><button class="sm" data-a="show">📺</button><button class="sm" data-a="share">🔗</button><button class="sm" data-a="dup">⧉</button><button class="sm" data-a="del">🗑️</button></div></div>`).join('')
+    ||`<p class="hint">${S.library.length?'Nothing matches.':'Nothing saved yet — use 💾 Save to Library on any work or directions.'}</p>`;
+}
+function initLibrary(){
+  $('#lSearch').oninput=drawLibrary;
+  $('#lType').onclick=e=>{const b=e.target.closest('button');if(!b)return;libType=b.dataset.v;$$('#lType button').forEach(x=>x.classList.toggle('on',x===b));drawLibrary()};
+  $('#lTags').onclick=e=>{const t=e.target.closest('.tag');if(!t)return;libTag=libTag===t.dataset.t?'':t.dataset.t;drawLibrary()};
+  $('#lList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.card').dataset.id;const d=S.library.find(x=>x.id===id);const a=b.dataset.a;
+    if(a==='open'){if(d.type==='adapt'){S.curA=clone(d);S.curA.opts={...ADAPT_OPTS,...S.curA.opts};showTab('adapt')}else{S.curD=clone(d);S.curD.opts={...DIR_OPTS,...S.curD.opts};showTab('dir')}}
+    if(a==='print')doPrint(d.type==='adapt'?renderWork(d,d.opts):dirPage(d));
+    if(a==='show')openScreen(clone(d));
+    if(a==='share')shareModal(d);
+    if(a==='dup'){const c=clone(d);c.id=uid();c.title+=' (copy)';c.updated=Date.now();S.library.unshift(c);save();drawLibrary()}
+    if(a==='del'&&confirm(`Delete “${d.title}” from the library?`)){S.library=S.library.filter(x=>x.id!==id);save();drawLibrary()}};
+}
+
+/* ===================== PROFILES ===================== */
+let curP=null;
+function drawProfiles(){
+  if(!S.profiles.find(p=>p.id===curP))curP=S.profiles[0]?.id||null;
+  $('#pList').innerHTML=S.profiles.map(p=>`<div class="card ${p.id===curP?'on':''}" data-id="${p.id}"><b>${esc(p.name)}</b> ${p.label?`<span class="badge">${esc(p.label)}</span>`:''}<div class="hint">${esc(p.notes||'')}</div></div>`).join('')||'<p class="hint">No profiles yet.</p>';
+  const p=S.profiles.find(x=>x.id===curP);const ed=$('#pEdit');
+  if(!p){ed.innerHTML='<p class="hint">Make a profile to save a set of adaptations (text size, chunking, answer type…) and reuse it on any work.</p>';return}
+  ed.innerHTML=`<div class="row"><h2 style="margin:0;margin-right:auto">Edit profile</h2><button class="sm" id="pUse">📝 Use on current work</button><button class="sm" id="pDup">⧉ Copy</button><button class="sm" id="pDel">🗑️ Delete</button></div>
+   <div class="row"><div class="fld" style="flex:2"><label>Name</label><input type="text" id="pName" value="${esc(p.name)}"></div><div class="fld" style="flex:1"><label>Corner label <small>e.g. initials</small></label><input type="text" id="pLabel" value="${esc(p.label||'')}"></div></div>
+   <div class="fld"><label>Notes</label><input type="text" id="pNotes" value="${esc(p.notes||'')}"></div><h3>Adaptations</h3><div id="pOpts"></div>`;
+  ['Name','Label','Notes'].forEach(k=>$('#p'+k).oninput=e=>{p[k.toLowerCase()]=e.target.value;save();const c=$(`#pList .card[data-id="${p.id}"]`);if(c)c.innerHTML=`<b>${esc(p.name)}</b> ${p.label?`<span class="badge">${esc(p.label)}</span>`:''}<div class="hint">${esc(p.notes||'')}</div>`});
+  buildOpts($('#pOpts'),ADAPT_UI,()=>p.opts,(k,v)=>{p.opts[k]=v;save()});
+  $('#pUse').onclick=()=>{S.curA.profileId=p.id;S.curA.opts={...ADAPT_OPTS,...clone(p.opts)};showTab('adapt')};
+  $('#pDup').onclick=()=>{const c=clone(p);c.id=uid();c.name+=' (copy)';S.profiles.push(c);curP=c.id;save();drawProfiles()};
+  $('#pDel').onclick=()=>{if(!confirm(`Delete the “${p.name}” profile?`))return;S.profiles=S.profiles.filter(x=>x.id!==p.id);if(S.curA.profileId===p.id)S.curA.profileId='';save();drawProfiles()};
+}
+function initProfiles(){
+  $('#pList').onclick=e=>{const c=e.target.closest('.card');if(!c)return;curP=c.dataset.id;drawProfiles()};
+  $('#pAdd').onclick=()=>{const p={id:uid(),name:'New profile',label:'',notes:'',opts:{...ADAPT_OPTS}};S.profiles.push(p);curP=p.id;save();drawProfiles();$('#pName').select()};
+}
+
+/* ===================== SETTINGS ===================== */
+function fillSettings(){
+  $$('[data-s]').forEach(i=>{if(document.activeElement!==i)i.value=S.settings[i.dataset.s]??''});
+  if(isImg(S.settings.logo)&&S.settings.logo.startsWith('data:'))$('[data-s=logo]').value='';
+  $$('[data-tabchk]').forEach(i=>i.checked=!!S.settings.tabs[i.dataset.tabchk]);drawIcons();
+}
+function drawIcons(){
+  const f=$('#ibFilter').value.trim().toLowerCase();
+  $('#ibList').innerHTML=S.icons.map((x,i)=>(!f||x.w.toLowerCase().includes(f))?`<div class="ib-row" data-i="${i}"><span class="ib-prev">${iconHTML(x.i)}</span><input type="text" data-k="w" value="${esc(x.w)}" placeholder="word"><input type="text" data-k="i" value="${x.i.startsWith('data:')?'':esc(x.i)}" placeholder="${x.i.startsWith('data:')?'(uploaded picture)':'emoji or link'}"><label class="btn sm" title="Upload picture">📷<input type="file" accept="image/*" hidden></label><button class="sm" data-act="del">✕</button></div>`:'').join('');
+}
+function initSettings(){
+  $$('[data-s]').forEach(i=>i.addEventListener('input',()=>{S.settings[i.dataset.s]=i.value;applyTheme();save()}));
+  $('#logoFile').onchange=e=>{const f=e.target.files[0];if(f)fileToIcon(f,u=>{S.settings.logo=u;applyTheme();fillSettings();save()})};
+  $$('[data-tabchk]').forEach(i=>i.onchange=()=>{S.settings.tabs[i.dataset.tabchk]=i.checked;applyTheme();save()});
+  $('#ibFilter').oninput=drawIcons;
+  $('#ibAdd').onclick=()=>{S.icons.unshift({w:'',i:''});$('#ibFilter').value='';drawIcons();$('#ibList input').focus();save()};
+  $('#ibReset').onclick=()=>{if(!confirm('Put back the default icon bank? Your custom words and pictures will be removed.'))return;S.icons=DEFAULT_ICONS.map(([w,i])=>({w,i}));drawIcons();save()};
+  $('#ibList').addEventListener('input',e=>{const r=e.target.closest('.ib-row');if(!r||!e.target.dataset.k)return;const x=S.icons[+r.dataset.i];x[e.target.dataset.k]=e.target.value;$('.ib-prev',r).innerHTML=iconHTML(x.i);save()});
+  $('#ibList').addEventListener('change',e=>{if(e.target.type!=='file')return;const r=e.target.closest('.ib-row');const f=e.target.files[0];if(f)fileToIcon(f,u=>{S.icons[+r.dataset.i].i=u;drawIcons();save()})});
+  $('#ibList').addEventListener('click',e=>{const b=e.target.closest('[data-act=del]');if(!b)return;S.icons.splice(+b.closest('.ib-row').dataset.i,1);drawIcons();save()});
+  $('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'adapt-studio',v:1,...S},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`adapt-studio-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+  $('#importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const b=JSON.parse(r.result);
+      const merge=(a,bb,key)=>{const m=new Map(a.map(x=>[x[key],x]));(bb||[]).forEach(x=>m.set(x[key],x));return[...m.values()]};
+      S.library=merge(S.library,b.library,'id');S.profiles=merge(S.profiles,b.profiles,'id');S.icons=merge(S.icons,b.icons,'w');
+      if(b.settings&&confirm('Also use the backup’s title, colors, tabs and PIN?'))S.settings={...S.settings,...b.settings};
+      applyTheme();fillSettings();save();toast(`Loaded: ${(b.library||[]).length} library items, ${(b.profiles||[]).length} profiles ✓`)}catch(err){toast('That file is not an Adapt Studio backup')}e.target.value=''};r.readAsText(f)};
+  $('#blankBtn').onclick=()=>{if(!confirm('Clear the library, profiles and drafts in this browser? (Download a backup first if you want them.)'))return;Object.assign(S,{library:[],profiles:[],curA:blankAdapt(false),curD:blankDir(false)});save();toast('Started blank')};
+  $('#sampleBtn').onclick=()=>{S.profiles.push(...starterProfiles());S.curA=blankAdapt(true);S.curD=blankDir(true);save();toast('Examples loaded — see 📝 and 🪜 tabs')};
+}
+
+/* ===================== PRINT / SHARE ===================== */
+function doPrint(html){$('#printArea').innerHTML=html;setTimeout(()=>window.print(),300)}
+const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))};
+function shareModal(doc){
+  const d=clone(doc);delete d.id;delete d.profileId;const code=b64e(JSON.stringify(d));const base=location.href.split('#')[0];
+  const show=base+'#show='+code, copy=base+'#share='+code;
+  const b=modal(`<h2>🔗 Share “${esc(doc.title||'Untitled')}”</h2>
+   <div class="fld"><label>📺 Student screen link <small>opens straight into Show on screen — great for Teacher Dash or a QR code</small></label><div class="row"><input type="text" readonly value="${esc(show)}"><button class="pri" data-c="${esc(show)}">Copy</button></div></div>
+   <div class="fld"><label>📚 Teacher copy link <small>another teacher can open it and save it to their own library</small></label><div class="row"><input type="text" readonly value="${esc(copy)}"><button data-c="${esc(copy)}">Copy</button></div></div>
+   ${show.length>6000?'<p class="note">This link is long because of uploaded pictures. Picture <b>links</b> instead of uploads keep share links short.</p>':''}`);
+  $$('[data-c]',b).forEach(x=>x.onclick=()=>{navigator.clipboard?.writeText(x.dataset.c).then(()=>toast('Link copied ✓'),()=>{x.previousElementSibling.select();toast('Press Ctrl/Cmd + C to copy')})});
+}
+function handleHash(){
+  const m=location.hash.match(/^#(show|share)=(.+)$/);if(!m)return;let doc;
+  try{doc=JSON.parse(b64d(m[2]))}catch(e){toast('That link could not be opened');return}
+  history.replaceState(null,'',location.pathname+location.search);
+  if(m[1]==='show')return openScreen(doc);
+  const b=modal(`<h2>Shared with you</h2><p><b>${esc(doc.title||'Untitled')}</b> · ${doc.type==='adapt'?'📝 Work':'🪜 Directions'}</p><div class="row"><button class="pri" id="shSave">💾 Save to my library</button><button id="shShow">📺 Show on screen</button></div>`);
+  $('#shSave',b).onclick=()=>{doc.id=uid();doc.updated=Date.now();S.library.unshift(doc);save();closeModal();showTab('library');toast('Saved to your library ✓')};
+  $('#shShow',b).onclick=()=>{closeModal();openScreen(doc)};
+}
+
+/* ===================== SHOW ON SCREEN ===================== */
+let SC=null;
+function openScreen(doc){SC={doc,i:0,done:new Set(),ans:{}};$('#screen').classList.remove('hide');$('#scPinBox').classList.add('hide');drawScreen()}
+function closeScreen(){SC=null;$('#screen').classList.add('hide');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function drawScreen(){
+  const d=SC.doc,body=$('#scBody');$('#scTitle').textContent=d.title||'';
+  if(d.type==='dir'){
+    const st=dSteps(d);const o={...DIR_OPTS,...d.opts};
+    const all=st.length&&SC.done.size>=st.length;
+    body.innerHTML=renderDir({...d,title:'',opts:{...o,size:o.layout==='one'?'L':o.size}},{screen:true,done:SC.done,idx:SC.i})+(all?'<div class="sc-done" style="margin-top:1em">🎉 All done! 🎉</div>':'');
+    return;
+  }
+  const o={...ADAPT_OPTS,...d.opts};const items=parseItems(d.items);const hl=String(o.highlight||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const dirs=String(d.directions||'').split('\n').map(s=>s.trim()).filter(Boolean);const bank=String(d.wordBank||'').split(',').map(s=>s.trim()).filter(Boolean);
+  if(SC.i>=items.length){body.innerHTML=`<div class="sc-done">🎉 All done! 🎉<div class="sc-nav"><button data-nav="-1">◀ Back</button></div></div>`;return}
+  const it=items[SC.i];const ch=reduceChoices(it.choices,+o.maxChoices);
+  body.innerHTML=`<div class="sc-work f-${o.font} ${o.spacing==='wide'?'sp-wide':''}">
+    ${dirs.length?`<div class="w-dirs">${dirs.map(x=>`<div class="w-dir">${o.dirIcons?iconHTML(iconFor(x)||'⭐','w-dico'):''}<span>${rich(x,hl)}</span></div>`).join('')}</div>`:''}
+    ${o.wordBank&&bank.length?`<div class="w-bank"><b>Word bank</b>${bank.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}
+    <div class="sc-q">${o.numbers?`<span>${SC.i+1}.</span>`:''}<span>${rich(it.q,hl)}</span></div>
+    ${ch.length?`<div class="sc-choices">${ch.map((c,k)=>`<button class="sc-ch ${SC.ans[SC.i]===k?'sel':''}" data-k="${k}">${rich(c.t,hl)}</button>`).join('')}</div>`:`<textarea class="sc-write" placeholder="Type your answer (or say it to your teacher)">${esc(SC.ans[SC.i]||'')}</textarea>`}
+    <div class="sc-nav"><button data-nav="-1" ${SC.i===0?'disabled':''}>◀ Back</button><span class="dots">${items.map((_,k)=>`<i class="${k===SC.i?'on':''}"></i>`).join('')}</span><button data-nav="1" class="pri">Next ▶</button></div></div>`;
+}
+function initScreen(){
+  $('#scBody').addEventListener('click',e=>{
+    const nav=e.target.closest('[data-nav]');
+    if(nav){SC.i=Math.max(0,SC.i+ +nav.dataset.nav);if(SC.doc.type==='dir')SC.i=Math.min(SC.i,dSteps(SC.doc).length-1);return drawScreen()}
+    const c=e.target.closest('.sc-ch');if(c){SC.ans[SC.i]=+c.dataset.k;return drawScreen()}
+    const st=e.target.closest('.d-step');
+    if(st&&SC.doc.type==='dir'){const i=+st.dataset.i;SC.done.has(i)?SC.done.delete(i):SC.done.add(i);
+      const n=dSteps(SC.doc).length;if((SC.doc.opts||{}).layout==='one'&&SC.done.has(i)&&SC.i<n-1)setTimeout(()=>{SC.i++;drawScreen()},350);drawScreen()}
+  });
+  $('#scBody').addEventListener('input',e=>{if(e.target.classList.contains('sc-write'))SC.ans[SC.i]=e.target.value});
+  $('#scFull').onclick=()=>{document.fullscreenElement?document.exitFullscreen().catch(()=>{}):document.documentElement.requestFullscreen?.().catch(()=>{})};
+  $('#scExit').onclick=()=>{if(!S.settings.pin)return closeScreen();$('#scPinBox').classList.remove('hide');$('#scPin').value='';$('#scPin').focus()};
+  const tryPin=()=>{if($('#scPin').value===S.settings.pin)closeScreen();else{toast('That PIN is not right');$('#scPin').value=''}};
+  $('#scPinGo').onclick=tryPin;$('#scPin').onkeydown=e=>{if(e.key==='Enter')tryPin()};
+  document.addEventListener('keydown',e=>{if(!SC)return;if(e.key==='ArrowRight'){SC.i++;if(SC.doc.type==='dir')SC.i=Math.min(SC.i,dSteps(SC.doc).length-1);drawScreen()}if(e.key==='ArrowLeft'){SC.i=Math.max(0,SC.i-1);drawScreen()}if(e.key==='Escape'&&!S.settings.pin)closeScreen()});
+}
+
+/* ===================== START ===================== */
+S=load();
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.tab)};
+$('#mClose').onclick=closeModal;$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+initAdapt();initDir();initProfiles();initLibrary();initSettings();initScreen();
+applyTheme();showTab(S.tab||'adapt');$('#saved').textContent='✓ Saved on this device';
+handleHash();window.addEventListener('hashchange',handleHash);
+</script>
+</body>
+</html>
