@@ -95,7 +95,8 @@ main{padding:1.1em;max-width:1500px;margin:0 auto}
 .w-head h1{font-size:1.5em;margin:0 0 .3em}
 .w-label{font-size:.6em;border:1.5px solid #888;border-radius:20px;padding:.15em .7em;white-space:nowrap}
 .w-name{display:flex;gap:.5em;align-items:flex-end;margin-bottom:.6em;font-size:.8em}
-.w-name span{flex:1;border-bottom:1.5px solid #444;height:1.2em}
+.w-name>span{flex:1;border-bottom:1.5px solid #444;height:1.2em}
+.nm-line{display:inline-block;width:8em;border-bottom:1.5px solid #444;height:1.2em;vertical-align:bottom}
 .w-pg{font-size:.65em;opacity:.65;margin-bottom:.4em}
 .w-dirs{border:2px solid #333;border-radius:12px;padding:.45em .7em;margin:.3em 0 .8em}
 .w-dir{display:flex;align-items:center;gap:.5em;margin:.2em 0}
@@ -133,7 +134,22 @@ mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
 .bx{display:inline-block;width:.95em;height:.95em;border:2.5px solid #333;border-radius:4px;vertical-align:middle;margin-right:.35em;flex:none}
 .r-line{border-bottom:2px solid #555;height:1.9em;margin:0 .3em}
 .r-box{border:3px dashed #999;border-radius:12px;margin:.4em .3em 0}
-.r-trace{font-size:1.7em;letter-spacing:.12em;color:transparent;-webkit-text-stroke:1.3px #8a8f99;border-bottom:2px solid #444;margin:.2em .3em 0;padding:0 .2em;line-height:1.5}
+.r-trace{font-size:1.7em;letter-spacing:.12em;margin:.2em .3em 0;padding:0 .2em;line-height:1.5}
+.r-trace:not(.lines){border-bottom:2px solid #444}
+.f-mine{font-family:'MyFont','Atkinson Hyperlegible',sans-serif}
+.tr-o{color:transparent;-webkit-text-stroke:1.3px #8a8f99}
+.tr-g{color:#c3c7ce}
+.tr-f{font-family:'MyTrace','Atkinson Hyperlegible',sans-serif;color:#555}
+.tr-svg{overflow:visible;vertical-align:bottom;display:inline-block}
+.lines{background:repeating-linear-gradient(to right,#aaa 0 8px,transparent 8px 14px) 0 50%/100% 2px no-repeat;border-top:1.5px solid #999;border-bottom:2px solid #444}
+.trc{display:inline-flex;align-items:flex-end;vertical-align:bottom;font-size:1.35em;letter-spacing:.08em;padding:0 .25em;line-height:1.45;min-width:3em}
+.trc:not(.lines){border-bottom:2px solid #444}
+.lb{display:inline-flex;gap:.2em;vertical-align:middle;flex-wrap:wrap}
+.lb span{width:1.5em;height:1.8em;border:2px solid #555;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;overflow:visible}
+.lb span.gap{border:none;width:.6em}
+.lb .tr-svg{font-size:1em}
+.w-name .trc,.w-name .lb{font-size:1.25em}.w-name .lb span{font-size:.9em}
+.ins-row{display:flex;gap:.3em;flex-wrap:wrap;margin:.35em 0}
 .r-choices{display:flex;flex-wrap:wrap;gap:.4em 1.6em;margin:.45em 0 0 1.9em}
 .m-check .ch{display:flex;align-items:center}
 .m-point{gap:.6em}.m-point .ch{border:3px solid #333;border-radius:14px;padding:.5em 1em;min-width:3.5em;text-align:center}
@@ -145,7 +161,6 @@ mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
 .ch.cue-dot::after,.sc-ch.cue-dot::after{content:'';display:inline-block;width:.4em;height:.4em;border-radius:50%;background:#e0b800;margin-left:.3em;vertical-align:super}
 .r-letters{display:flex;gap:.25em;margin:.45em 0 0 1.9em;flex-wrap:wrap}
 .r-letters span{width:1.5em;height:1.8em;border:2px solid #555;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.1em}
-.r-letters span.tr{color:transparent;-webkit-text-stroke:1.2px #8a8f99}
 .r-letters span.gap{border:none;width:.6em}
 .sort{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6em;margin:.5em 0 0}
 .scat{border:3px solid var(--c);border-radius:12px;overflow:hidden;background:#fff}
@@ -271,8 +286,8 @@ mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
       <div class="row"><button id="aNew">＋ New</button><button id="aDup">⧉ Copy</button><button id="aSave" class="pri">💾 Save to Library</button></div>
       <div class="fld"><label>Title</label><input id="aTitle" type="text"></div>
       <div class="fld"><label>Directions <small>one step per line · pictures added from your icon bank</small></label><textarea id="aDirs" rows="3"></textarea></div>
-      <div class="fld"><label>Items <small>one per line</small></label><textarea id="aItems" rows="8"></textarea>
-        <div class="hint">Choices go after <code>|</code> split with <code>;</code> and a <code>*</code> marks the right one: <code>2 + 3 = ? | 4; *5; 7</code><br>Add a picture anywhere: <code>img:https://link-to-picture.png</code><br>Sorting: <code>sort: Animals = dog, cat, cow; Food = apple, pizza, bread</code></div></div>
+      <div class="fld"><label>Items <small>one per line</small></label><div class="ins-row"><button type="button" class="sm" data-ins="trace">✍️ Trace box</button><button type="button" class="sm" data-ins="boxes">🔲 Letter squares</button><button type="button" class="sm" data-ins="name">🏷️ Name box</button></div><textarea id="aItems" rows="8"></textarea>
+        <div class="hint">Choices go after <code>|</code> split with <code>;</code> and a <code>*</code> marks the right one: <code>2 + 3 = ? | 4; *5; 7</code><br>Add a picture anywhere: <code>img:https://link-to-picture.png</code><br>Sorting: <code>sort: Animals = dog, cat, cow; Food = apple, pizza, bread</code><br>Tracing anywhere: <code>{trace:cat}</code> · squares: <code>{boxes:cat}</code> or <code>{boxes:5}</code> · name: <code>{name}</code></div></div>
       <div class="fld"><label>Word bank <small>commas</small></label><input id="aBank" type="text"></div>
       <div class="fld"><label>Tags</label><div id="aTags"></div></div>
       <h3>Adapt it</h3>
@@ -355,7 +370,11 @@ mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
         <label class="fld">Text <input type="color" data-s="ink"></label>
         <label class="fld">Background <input type="color" data-s="bg"></label>
       </div>
-      <div class="fld"><label>Default font for new work</label><select data-s="font"><option value="atkinson">Clear (Atkinson Hyperlegible)</option><option value="lexend">Lexend</option><option value="comic">Comic</option><option value="andika">Print "a" (Andika)</option></select></div>
+      <h3>✍️ My fonts</h3>
+      <p class="hint" style="margin-top:0">Upload fonts you own, like a tracing font from TPT (.ttf, .otf or .woff). They stay in this browser only and are not shared in links or copies of the site.</p>
+      <div class="fld"><label>Tracing font <small id="ftTraceName"></small></label><div class="row"><label class="btn sm">⬆️ Upload<input type="file" accept=".ttf,.otf,.woff,.woff2" data-font="fontTrace" hidden></label><button class="sm" data-fontdel="fontTrace">✕ Remove</button></div><div class="hint">Used when “Tracing letters look like” is set to <b>My tracing font</b>.</div></div>
+      <div class="fld"><label>Worksheet font <small id="ftMainName"></small></label><div class="row"><label class="btn sm">⬆️ Upload<input type="file" accept=".ttf,.otf,.woff,.woff2" data-font="fontMain" hidden></label><button class="sm" data-fontdel="fontMain">✕ Remove</button></div><div class="hint">Shows up as <b>My font</b> in every Font choice.</div></div>
+      <div class="fld"><label>Default font for new work</label><select data-s="font"><option value="atkinson">Clear (Atkinson Hyperlegible)</option><option value="lexend">Lexend</option><option value="comic">Comic</option><option value="andika">Print "a" (Andika)</option><option value="mine">My font</option></select></div>
       <h3>Tabs to show</h3>
       <label class="chk"><input type="checkbox" data-tabchk="adapt"> 📝 Adapt Work</label>
       <label class="chk"><input type="checkbox" data-tabchk="dir"> 🪜 Visual Directions</label>
@@ -401,9 +420,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const clone=o=>JSON.parse(JSON.stringify(o));
 
-const ADAPT_OPTS={numSize:'M',boxSize:'M',lineStyle:'lines',doneStyle:'box',doneSize:'M',donePos:'tr',endCard:false,breakColor:'yellow',breakSize:'M',breakText:'⭐ Great work! Take a break, then turn the page ➡️',endText:'🎉 All done! Show your teacher.',numStyle:'plain',numSupport:'none',answerCue:'none',sortColor:'header',letterHint:'first',autoHL:false,size:'M',perPage:0,response:'write',space:'M',maxChoices:0,spacing:'normal',font:'atkinson',overlay:'none',highlight:'',dirIcons:true,repeatDirs:true,wordBank:true,numbers:true,boxes:true,checks:false,nameLine:true,breakCard:false};
+const ADAPT_OPTS={nameStyle:'line',traceName:'',traceStyle:'outline',traceLines:false,numSize:'M',boxSize:'M',lineStyle:'lines',doneStyle:'box',doneSize:'M',donePos:'tr',endCard:false,breakColor:'yellow',breakSize:'M',breakText:'⭐ Great work! Take a break, then turn the page ➡️',endText:'🎉 All done! Show your teacher.',numStyle:'plain',numSupport:'none',answerCue:'none',sortColor:'header',letterHint:'first',autoHL:false,size:'M',perPage:0,response:'write',space:'M',maxChoices:0,spacing:'normal',font:'atkinson',overlay:'none',highlight:'',dirIcons:true,repeatDirs:true,wordBank:true,numbers:true,boxes:true,checks:false,nameLine:true,breakCard:false};
 const DIR_OPTS={textSize:'M',numSize:'M',checkStyle:'box',checkSize:'M',numStyle:'circle',layout:'list',size:'M',textPos:'below',font:'atkinson',numbers:true,checks:true};
-const FONTS=[['atkinson','Clear'],['lexend','Lexend'],['comic','Comic'],['andika','Print a']];
+const FONTS=[['atkinson','Clear'],['lexend','Lexend'],['comic','Comic'],['andika','Print a'],['mine','My font']];
 const SIZES=[['S','Small'],['M','Medium'],['L','Large'],['XL','X-Large']];
 const MARKS=[['box','□ Box'],['circle','○ Circle'],['star','☆ Star'],['smile','🙂'],['thumb','👍'],['word','☐ Done']];
 const ADAPT_UI=[
@@ -442,7 +461,13 @@ const ADAPT_UI=[
  ['h','🖍️ Highlighting & more'],
  ['highlight','Highlight words (commas)','text'],['autoHL','Auto-highlight key words (wh- words, more/less, group names)','chk'],
  ['dirIcons','Pictures on directions','chk'],['repeatDirs','Repeat directions on every page','chk'],['wordBank','Show word bank','chk'],
- ['boxes','Box around each item','chk'],['nameLine','Name & date line','chk']
+ ['boxes','Box around each item','chk'],
+ ['h','✍️ Name & tracing'],
+ ['nameLine','Name & date line','chk'],
+ ['nameStyle','Name spot','seg',[['line','Write on line'],['trace','Trace name'],['boxes','Name squares'],['traceboxes','Trace in squares']]],
+ ['traceName','Name to trace (first name or initials)','text'],
+ ['traceStyle','Tracing letters look like','seg',[['outline','Outline'],['dotted','Dotted'],['gray','Light gray'],['font','My tracing font']]],
+ ['traceLines','Handwriting lines under tracing','chk']
 ];
 /* ---------- ABLLS-R adapt menu (levels follow Goal Clusters: Objective 1 / 2 / 3) ---------- */
 const CARDS={
@@ -564,9 +589,24 @@ function numVis(n,mode){
   if(mode==='tally'){let h='';for(let g=0;g<Math.floor(n/5);g++)h+='<span class="tg five"><i></i><i></i><i></i><i></i></span>';if(n%5)h+=`<span class="tg">${'<i></i>'.repeat(n%5)}</span>`;return `<span class="tl">${h}</span>`}
   return ''}
 function numSup(h,mode){if(!mode||mode==='none')return h;return h.replace(/(<[^>]*>)|(?<![#\w&.])(\d{1,2})(?![\w;.]|\.\d)/g,(m,tag,d)=>{if(tag)return tag;const n=+d;return n<=20?`<span class="nv">${d}${numVis(n,mode)}</span>`:d})}
+let RO=null; /* options of the worksheet being drawn, used by inline {trace:...} tokens */
+function traceHTML(t,o){o=o||RO||ADAPT_OPTS;const st=o.traceStyle;
+  if(st==='dotted'){const n=Math.max(1,[...t].length),w=n*62+20;return `<svg class="tr-svg" width="${(w/100).toFixed(2)}em" height="1.3em" viewBox="0 0 ${w} 130"><text x="8" y="100" font-size="100" fill="none" stroke="#6b707a" stroke-width="4.2" stroke-dasharray="1 6.5" stroke-linecap="round">${esc(t)}</text></svg>`}
+  return `<span class="${st==='gray'?'tr-g':st==='font'?'tr-f':'tr-o'}">${esc(t)}</span>`}
+function lettersHTML(t,hint,o){return `<span class="lb">${[...t].map((c,k)=>c===' '?'<span class="gap"></span>':`<span>${hint==='all'?traceHTML(c,o):hint==='first'&&k===0?esc(c):''}</span>`).join('')}</span>`}
+function tokenHTML(tok,o){o=o||RO||ADAPT_OPTS;const m=tok.match(/^\{(trace|boxes|name)(?::([^}]*))?\}$/);if(!m)return esc(tok);const v=(m[2]||'').trim();
+  if(m[1]==='trace')return `<span class="trc ${o.traceLines?'lines':''}">${traceHTML(v||' ',o)}</span>`;
+  if(m[1]==='boxes'){if(/^\d+$/.test(v))return lettersHTML(' '.repeat(0)+'x'.repeat(+v),'none',o).replace(/>x</g,'><');return lettersHTML(v,o.letterHint==='all'?'all':o.letterHint==='first'?'first':'none',o)}
+  return nameHTML(o)}
+function nameHTML(o){const nm=(o.traceName||'').trim();
+  if(o.nameStyle==='trace'&&nm)return `<span class="trc ${o.traceLines?'lines':''}">${traceHTML(nm,o)}</span>`;
+  if(o.nameStyle==='boxes')return nm?lettersHTML(nm,o.letterHint==='first'?'first':'none',o):lettersHTML('xxxxxx','none',o).replace(/>x</g,'><');
+  if(o.nameStyle==='traceboxes'&&nm)return lettersHTML(nm,'all',o);
+  return '<span class="nm-line"></span>'}
 function rich(s,hl=[],ns){
-  return String(s||'').split(/(img:\S+)/).map(p=>{
+  return String(s||'').split(/(img:\S+|\{(?:trace|boxes|name)(?::[^}]*)?\})/).map(p=>{
     if(p.startsWith('img:'))return `<img class="itm-img" src="${esc(p.slice(4))}" alt="">`;
+    if(/^\{(trace|boxes|name)/.test(p))return tokenHTML(p);
     let h=esc(p);hl.forEach(w=>{h=h.replace(new RegExp('(^|[^\\w])('+reEsc(esc(w))+')(?=[^\\w]|$)','gi'),'$1<mark>$2</mark>')});return numSup(h,ns);
   }).join('');
 }
@@ -628,9 +668,11 @@ function cueCls(c,o){return c.ok?(o.answerCue==='highlight'?' cue-hi':o.answerCu
 function renderItem(it,n,o,hl){
   if(it.sort)return renderSort(it,n,o,hl);
   const ch=reduceChoices(it.choices,+o.maxChoices);const sp={S:1,M:2,L:3,XL:5}[o.space]||2;let resp='';
+  const hasTok=/\{(trace|boxes|name)/.test(it.q)&&!it.choices.length;
   const ans=(it.choices.find(c=>c.ok)||(it.choices.length===1?it.choices[0]:null)||{}).t;
-  if(o.response==='letters'&&ans){resp=`<div class="r-letters">${[...ans].map((c,k)=>c===' '?'<span class="gap"></span>':`<span class="${o.letterHint==='all'?'tr':''}">${o.letterHint==='all'||(o.letterHint==='first'&&k===0)?esc(c):''}</span>`).join('')}</div>`}
-  else if(o.response==='trace'){const t=(it.choices.find(c=>c.ok)||{}).t||it.q;resp=`<div class="r-trace">${esc(t)}</div>`}
+  if(hasTok)resp='';
+  else if(o.response==='letters'&&ans){resp=`<div class="r-letters">${lettersHTML(ans,o.letterHint,o)}</div>`}
+  else if(o.response==='trace'){const t=(it.choices.find(c=>c.ok)||{}).t||it.q;resp=`<div class="r-trace ${o.traceLines?'lines':''}">${traceHTML(t,o)}</div>`}
   else if(ch.length){const m=['check','point'].includes(o.response)?o.response:'circle';
     resp=`<div class="r-choices m-${m}">${ch.map(c=>`<span class="ch${cueCls(c,o)}">${m==='check'?'<i class="bx"></i>':''}${rich(c.t,hl,o.numSupport)}</span>`).join('')}</div>`}
   else if(o.response==='point'||o.response==='check')resp=`<div class="r-box" style="height:${sp*2}em"></div>`;
@@ -638,6 +680,7 @@ function renderItem(it,n,o,hl){
   return `<div class="item ${o.boxes?'boxed':''}">${doneHTML(o)}<div class="q">${showNum(o)?`<b class="num">${numHTML(n,o.numStyle)}</b>`:''}<span>${rich(it.q,hl,o.numSupport)}</span></div>${resp}</div>`;
 }
 function renderWork(doc,opts,label=''){
+  RO={...ADAPT_OPTS,...opts};
   const o={...ADAPT_OPTS,...opts};const items=parseItems(doc.items);
   const per=+o.perPage||items.length||1;const chunks=[];
   for(let i=0;i<Math.max(items.length,1);i+=per)chunks.push(items.slice(i,i+per));
@@ -647,7 +690,7 @@ function renderWork(doc,opts,label=''){
   let n=0;
   return chunks.map((ch,pi)=>{
     const head=`<div class="w-head"><h1>${rich(doc.title||'Untitled',hl)}</h1>${label?`<span class="w-label">${esc(label)}</span>`:''}</div>`+
-      (o.nameLine?'<div class="w-name">Name:<span></span>Date:<span style="flex:.5"></span></div>':'')+
+      (o.nameLine?`<div class="w-name">Name:${o.nameStyle==='line'||!((o.traceName||'').trim()||o.nameStyle==='boxes')?'<span></span>':nameHTML(o)+'<i style="flex:1"></i>'}Date:<span style="flex:.5"></span></div>`:'')+
       (chunks.length>1?`<div class="w-pg">Page ${pi+1} of ${chunks.length}</div>`:'');
     const dirH=dirs.length&&(pi===0||o.repeatDirs)?`<div class="w-dirs">${dirs.map((d,i)=>`<div class="w-dir">${o.dirIcons?iconHTML(iconFor(d)||'⭐','w-dico'):''}<span>${dirs.length>1?`<b>${i+1}.</b> `:''}${rich(d,hl)}</span></div>`).join('')}</div>`:'';
     const bankH=o.wordBank&&bank.length?`<div class="w-bank"><b>Word bank</b>${bank.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:'';
@@ -674,7 +717,10 @@ function renderDir(doc,{screen=false,done=null,idx=0}={}){
 }
 
 /* ===================== TABS / THEME ===================== */
-function applyTheme(){
+function loadFonts(){let st=$('#myFonts');if(!st){st=document.createElement('style');st.id='myFonts';document.head.appendChild(st)}
+  const f=S.settings;st.textContent=(f.fontTrace?`@font-face{font-family:'MyTrace';src:url(${f.fontTrace.data})}`:'')+(f.fontMain?`@font-face{font-family:'MyFont';src:url(${f.fontMain.data})}`:'');
+  const t=$('#ftTraceName'),m=$('#ftMainName');if(t)t.textContent=f.fontTrace?'· '+f.fontTrace.name:'· none yet';if(m)m.textContent=f.fontMain?'· '+f.fontMain.name:'· none yet'}
+function applyTheme(){loadFonts();
   const s=S.settings,r=document.documentElement.style;
   r.setProperty('--accent',s.accent);r.setProperty('--ink',s.ink);r.setProperty('--bg',s.bg);
   $('#siteTitle').textContent=s.title;$('#siteSub').textContent=s.subtitle;document.title=s.title||'Adapt Studio';
@@ -704,6 +750,9 @@ function initAdapt(){
   $('#aDomain').onchange=e=>{S.curA.domain=e.target.value;reapply()};
   $('#aProfile').onchange=e=>{S.curA.profileId=e.target.value;reapply()};
   $('#aMenu').onclick=()=>abllsMenu();
+  $$('[data-ins]').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.ins;let tok='{name}';
+    if(k!=='name'){const v=prompt(k==='trace'?'Word or answer to trace:':'Word for the squares (or a number for that many blank squares):');if(v===null)return;tok=`{${k}:${v.trim()}}`}
+    const ta=$('#aItems'),a=ta.selectionStart??ta.value.length,b=ta.selectionEnd??a;if(a===ta.value.length&&ta.value&&!ta.value.endsWith('\n'))tok='\n'+tok;ta.value=ta.value.slice(0,a)+tok+ta.value.slice(b);ta.focus();ta.selectionStart=ta.selectionEnd=a+tok.length;ta.dispatchEvent(new Event('input'))});
   $('#aToProfile').onclick=()=>{let p=S.profiles.find(x=>x.id===S.curA.profileId);
     if(p){if(!confirm(`Update the “${p.name}” profile with these adaptations?`))return;p.opts=clone(S.curA.opts)}
     else{const name=prompt('Name for the new profile (initials or a nickname):');if(!name)return;p={id:uid(),name,label:name.slice(0,3).toUpperCase(),notes:'',opts:clone(S.curA.opts)};S.profiles.push(p);S.curA.profileId=p.id}
@@ -884,6 +933,9 @@ function initSettings(){
   $$('[data-s]').forEach(i=>i.addEventListener('input',()=>{S.settings[i.dataset.s]=i.value;applyTheme();save()}));
   $('#logoFile').onchange=e=>{const f=e.target.files[0];if(f)fileToIcon(f,u=>{S.settings.logo=u;applyTheme();fillSettings();save()})};
   $$('[data-tabchk]').forEach(i=>i.onchange=()=>{S.settings.tabs[i.dataset.tabchk]=i.checked;applyTheme();save()});
+  $$('[data-font]').forEach(inp=>inp.onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>2.5e6){toast('That font file is too big (over 2.5 MB).');return}
+    const r=new FileReader();r.onload=()=>{S.settings[inp.dataset.font]={name:f.name,data:r.result};loadFonts();save();renderA();renderD();toast('Font added ✓')};r.readAsDataURL(f);e.target.value=''});
+  $$('[data-fontdel]').forEach(bt=>bt.onclick=()=>{delete S.settings[bt.dataset.fontdel];loadFonts();save();renderA();renderD()});
   $('#ibFilter').oninput=drawIcons;
   $('#ibAdd').onclick=()=>{S.icons.unshift({w:'',i:''});$('#ibFilter').value='';drawIcons();$('#ibList input').focus();save()};
   $('#ibReset').onclick=()=>{if(!confirm('Put back the default icon bank? Your custom words and pictures will be removed.'))return;S.icons=DEFAULT_ICONS.map(([w,i])=>({w,i}));drawIcons();save()};
@@ -905,7 +957,7 @@ function doPrint(html){$('#printArea').innerHTML=html;setTimeout(()=>window.prin
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))};
 function shareModal(doc){
-  const d=clone(doc);delete d.id;delete d.profileId;const code=b64e(JSON.stringify(d));const base=location.href.split('#')[0];
+  const d=clone(doc);delete d.id;delete d.profileId;if(d.opts)d.opts.traceName='';const code=b64e(JSON.stringify(d));const base=location.href.split('#')[0];
   const show=base+'#show='+code, copy=base+'#share='+code;
   const b=modal(`<h2>🔗 Share “${esc(doc.title||'Untitled')}”</h2>
    <div class="fld"><label>📺 Student screen link <small>opens straight into Show on screen — great for Teacher Dash or a QR code</small></label><div class="row"><input type="text" readonly value="${esc(show)}"><button class="pri" data-c="${esc(show)}">Copy</button></div></div>
@@ -935,7 +987,7 @@ function drawScreen(){
     body.innerHTML=renderDir({...d,title:'',opts:{...o,size:o.layout==='one'?'L':o.size}},{screen:true,done:SC.done,idx:SC.i})+(all?'<div class="sc-done" style="margin-top:1em">🎉 All done! 🎉</div>':'');
     return;
   }
-  const o={...ADAPT_OPTS,...d.opts};const items=parseItems(d.items);const hl=getHL(o,items);
+  const o={...ADAPT_OPTS,...d.opts};RO=o;const items=parseItems(d.items);const hl=getHL(o,items);
   const dirs=String(d.directions||'').split('\n').map(s=>s.trim()).filter(Boolean);const bank=String(d.wordBank||'').split(',').map(s=>s.trim()).filter(Boolean);
   if(SC.i>=items.length){body.innerHTML=`<div class="sc-done">🎉 All done! 🎉<div class="sc-nav"><button data-nav="-1">◀ Back</button></div></div>`;return}
   const it=items[SC.i];const ch=reduceChoices(it.choices,+o.maxChoices);
