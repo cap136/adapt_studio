@@ -287,7 +287,7 @@ mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
       <div class="fld"><label>Title</label><input id="aTitle" type="text"></div>
       <div class="fld"><label>Directions <small>one step per line · pictures added from your icon bank</small></label><textarea id="aDirs" rows="3"></textarea></div>
       <div class="fld"><label>Items <small>one per line</small></label><div class="ins-row"><button type="button" class="sm" data-ins="trace">✍️ Trace box</button><button type="button" class="sm" data-ins="boxes">🔲 Letter squares</button><button type="button" class="sm" data-ins="name">🏷️ Name box</button></div><textarea id="aItems" rows="8"></textarea>
-        <div class="hint">Choices go after <code>|</code> split with <code>;</code> and a <code>*</code> marks the right one: <code>2 + 3 = ? | 4; *5; 7</code><br>Add a picture anywhere: <code>img:https://link-to-picture.png</code><br>Sorting: <code>sort: Animals = dog, cat, cow; Food = apple, pizza, bread</code><br>Tracing anywhere: <code>{trace:cat}</code> · squares: <code>{boxes:cat}</code> or <code>{boxes:5}</code> · name: <code>{name}</code></div></div>
+        <div class="hint">Choices go after <code>|</code> split with <code>;</code> and a <code>*</code> marks the right one: <code>2 + 3 = ? | 4; *5; 7</code><br>Add a picture anywhere: <code>img:https://link-to-picture.png</code> (or use <b>📄 From a PDF</b> to snip one)<br>Sorting: <code>sort: Animals = dog, cat, cow; Food = apple, pizza, bread</code><br>Tracing anywhere: <code>{trace:cat}</code> · squares: <code>{boxes:cat}</code> or <code>{boxes:5}</code> · name: <code>{name}</code></div></div>
       <div class="fld"><label>Word bank <small>commas</small></label><input id="aBank" type="text"></div>
       <div class="fld"><label>Tags</label><div id="aTags"></div></div>
       <h3>Adapt it</h3>
@@ -605,7 +605,7 @@ function nameHTML(o){const nm=(o.traceName||'').trim();
   return '<span class="nm-line"></span>'}
 function rich(s,hl=[],ns){
   return String(s||'').split(/(img:\S+|\{(?:trace|boxes|name)(?::[^}]*)?\})/).map(p=>{
-    if(p.startsWith('img:'))return `<img class="itm-img" src="${esc(p.slice(4))}" alt="">`;
+    if(p.startsWith('img:')){const v=p.slice(4),sm=v.match(/^snip:(\w+)$/);return `<img class="itm-img" src="${esc(sm?((S.snips||{})[sm[1]]||''):v)}" alt="">`}
     if(/^\{(trace|boxes|name)/.test(p))return tokenHTML(p);
     let h=esc(p);hl.forEach(w=>{h=h.replace(new RegExp('(^|[^\\w])('+reEsc(esc(w))+')(?=[^\\w]|$)','gi'),'$1<mark>$2</mark>')});return numSup(h,ns);
   }).join('');
@@ -1031,5 +1031,130 @@ initAdapt();initDir();initProfiles();initLibrary();initSettings();initScreen();
 applyTheme();showTab(S.tab||'adapt');$('#saved').textContent='✓ Saved on this device';
 handleHash();window.addEventListener('hashchange',handleHash);
 </script>
+<!-- ===================== PDF IMPORT ADD-ON (start) =====================
+     📄 From a PDF: open a PDF or picture, pull its words into Items, or snip part of a page
+     into an item picture, a Visual Directions step or the picture bank.
+     The Lesson Plan Library's ✂️ Adapt button opens this site at #pdf-in and sends the file over. -->
+<style>
+.mbox.px-big{max-width:1000px}
+.px-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
+.px-strip button{padding:2px;border:3px solid transparent;border-radius:8px;background:#fff;flex:none;line-height:0}
+.px-strip button.on{border-color:var(--acc,#5b3c88)}
+.px-strip img{height:90px;display:block;border:1px solid #ddd}
+.px-wrap{position:relative;max-height:58vh;overflow:auto;border:2px solid #ddd;border-radius:10px;background:#f4f4f4;cursor:crosshair;touch-action:none;user-select:none}
+.px-wrap canvas{display:block;width:100%;height:auto;background:#fff}
+.px-sel{position:absolute;border:3px dashed #ff6b4a;background:rgba(255,107,74,.12);pointer-events:none}
+.px-from{background:#fff4c7;border-radius:8px;padding:.4em .7em;font-weight:700}
+</style>
+<script>
+(function(){
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/';
+let LIBP=null;
+function pdfLib(){if(LIBP)return LIBP;LIBP=new Promise((ok,no)=>{const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onerror=()=>no(new Error('Could not load the PDF reader'));
+  s.onload=()=>fetch(PDFJS+'pdf.worker.min.js').then(r=>r.text()).then(t=>{pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));ok(pdfjsLib)}).catch(no);
+  document.head.appendChild(s)});return LIBP}
+function b64bytes(b){const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}
+function shrink(c,max){const s=Math.min(1,max/Math.max(c.width,c.height));const o=document.createElement('canvas');o.width=Math.max(1,Math.round(c.width*s));o.height=Math.max(1,Math.round(c.height*s));o.getContext('2d').drawImage(c,0,0,o.width,o.height);let u=o.toDataURL('image/webp',.85);if(!u.startsWith('data:image/webp'))u=o.toDataURL('image/png');return u}
+
+let PX=null;
+async function openPdfImport(src){
+  const b=modal(`<h2>📄 Bring in a PDF</h2>
+   <p id="pxFrom" class="hint" style="margin-top:0">Pick a PDF or a picture. Pull its words into your items, or snip part of a page to use as a picture.</p>
+   <div class="row"><label class="btn">📂 Choose a PDF or picture<input type="file" id="pxFile" accept="application/pdf,image/*" hidden></label><span class="hint" id="pxMsg"></span></div>
+   <div class="px-strip" id="pxStrip"></div>
+   <div class="px-wrap hide" id="pxWrap"><canvas id="pxCan"></canvas><div id="pxSel" class="px-sel hide"></div></div>
+   <div class="row hide" id="pxBtns" style="margin-top:.6em">
+     <button class="pri" id="pxText">📝 Use the words</button>
+     <button id="pxItem">✂️ Snip → item picture</button>
+     <button id="pxStep">✂️ Snip → direction step</button>
+     <button id="pxBank">✂️ Snip → picture bank</button>
+     <button id="pxClear" class="sm">Clear box</button>
+   </div>
+   <p class="hint hide" id="pxHint">Drag on the page to draw a box around one part. <b>Use the words</b> takes the words inside the box (or the whole page if there is no box). The snip buttons need a box.</p>`);
+  b.closest('.mbox').classList.add('px-big');
+  PX={pages:[],cur:0,sel:null,doc:null,img:null,src:src||null};
+  const msg=t=>$('#pxMsg',b).textContent=t;
+  $('#pxFile',b).onchange=e=>{const f=e.target.files[0];if(!f)return;f.arrayBuffer().then(buf=>load({name:f.name,mime:f.type,bytes:new Uint8Array(buf)}))};
+
+  async function load(s){
+    PX.src=s;PX.sel=null;PX.doc=null;PX.img=null;$('#pxStrip',b).innerHTML='';
+    if(s.from)$('#pxFrom',b).innerHTML=`<span class="px-from">From your ${esc(s.from)}: ${esc(s.name||'file')}</span>`;
+    msg('Opening…');
+    try{
+      if(/^image\//.test(s.mime||'')){
+        const url=URL.createObjectURL(new Blob([s.bytes],{type:s.mime}));const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(new Error('That picture could not be opened'));img.src=url});
+        PX.img=img;PX.count=1;$('#pxStrip',b).classList.add('hide');await show(0);msg('A picture has no words to pull. Snip parts of it instead.');return}
+      const lib=await pdfLib();PX.doc=await lib.getDocument({data:s.bytes}).promise;PX.count=PX.doc.numPages;
+      $('#pxStrip',b).classList.toggle('hide',PX.count<2);
+      for(let i=1;i<=PX.count&&i<=60;i++){const pg=await PX.doc.getPage(i),v=pg.getViewport({scale:1}),vp=pg.getViewport({scale:90/v.height}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+        $('#pxStrip',b).insertAdjacentHTML('beforeend',`<button data-pg="${i-1}" title="Page ${i}"><img src="${c.toDataURL('image/jpeg',.6)}" alt="Page ${i}"></button>`);if(i===1)await show(0)}
+      msg(PX.count+' page'+(PX.count===1?'':'s'));
+    }catch(e){msg('');modal(`<h2>That file could not be opened</h2><p class="hint">${esc(e.message||e)}</p>`)}
+  }
+  async function show(i){
+    PX.cur=i;PX.sel=null;$('#pxSel',b).classList.add('hide');const can=$('#pxCan',b);
+    $$('#pxStrip button',b).forEach(x=>x.classList.toggle('on',+x.dataset.pg===i));
+    if(PX.img){can.width=PX.img.naturalWidth;can.height=PX.img.naturalHeight;can.getContext('2d').drawImage(PX.img,0,0);PX.vp=null;PX.text=[]}
+    else{const pg=await PX.doc.getPage(i+1),v=pg.getViewport({scale:1}),vp=pg.getViewport({scale:1600/Math.max(v.width,v.height)});can.width=vp.width;can.height=vp.height;
+      await pg.render({canvasContext:can.getContext('2d'),viewport:vp}).promise;PX.vp=vp;PX.text=(await pg.getTextContent()).items}
+    ['#pxWrap','#pxBtns','#pxHint'].forEach(k=>$(k,b).classList.remove('hide'));
+    $('#pxText',b).disabled=!!PX.img;
+  }
+  $('#pxStrip',b).onclick=e=>{const t=e.target.closest('[data-pg]');if(t)show(+t.dataset.pg)};
+
+  // drawing the box
+  const wrap=$('#pxWrap',b),selEl=$('#pxSel',b),can=$('#pxCan',b);let start=null;
+  const pt=e=>{const r=can.getBoundingClientRect(),k=can.width/r.width;return{x:Math.max(0,Math.min(can.width,(e.clientX-r.left)*k)),y:Math.max(0,Math.min(can.height,(e.clientY-r.top)*k))}};
+  const drawSel=()=>{const s=PX.sel;if(!s||s.w<6||s.h<6){selEl.classList.add('hide');return}const k=can.getBoundingClientRect().width/can.width;
+    Object.assign(selEl.style,{left:(s.x*k+can.offsetLeft)+'px',top:(s.y*k+can.offsetTop)+'px',width:(s.w*k)+'px',height:(s.h*k)+'px'});selEl.classList.remove('hide')};
+  wrap.onpointerdown=e=>{if(e.target!==can)return;start=pt(e);PX.sel=null;wrap.setPointerCapture(e.pointerId);drawSel()};
+  wrap.onpointermove=e=>{if(!start)return;const p=pt(e);PX.sel={x:Math.min(p.x,start.x),y:Math.min(p.y,start.y),w:Math.abs(p.x-start.x),h:Math.abs(p.y-start.y)};drawSel()};
+  wrap.onpointerup=()=>{start=null;if(PX.sel&&(PX.sel.w<6||PX.sel.h<6))PX.sel=null;drawSel()};
+  $('#pxClear',b).onclick=()=>{PX.sel=null;drawSel()};
+
+  function lines(){
+    const vp=PX.vp,s=PX.sel,out=[];
+    PX.text.forEach(t=>{if(!t.str||!t.str.trim())return;const p=vp.convertToViewportPoint(t.transform[4],t.transform[5]),h=Math.hypot(t.transform[2],t.transform[3])*vp.scale||10;
+      const x=p[0],y=p[1];if(s&&(x<s.x-2||x>s.x+s.w||y<s.y||y-h>s.y+s.h))return;out.push({x,y,h,s:t.str})});
+    out.sort((a,b)=>a.y-b.y||a.x-b.x);const rows=[];
+    out.forEach(o=>{const r=rows.find(r=>Math.abs(r.y-o.y)<Math.max(4,o.h*.5));if(r)r.p.push(o);else rows.push({y:o.y,p:[o]})});
+    return rows.sort((a,b)=>a.y-b.y).map(r=>r.p.sort((a,b)=>a.x-b.x).map(o=>o.s).join(' ').replace(/\s+/g,' ').trim()).filter(Boolean)}
+  function snip(){const s=PX.sel;if(!s){toast('Drag a box around the part you want first');return null}
+    const c=document.createElement('canvas');c.width=Math.round(s.w);c.height=Math.round(s.h);c.getContext('2d').drawImage(can,s.x,s.y,s.w,s.h,0,0,c.width,c.height);return shrink(c,700)}
+  function note(){const s=PX.src||{};if(s.link){S.curA.source={name:s.name||'',link:s.link,from:s.from||''}}}
+
+  $('#pxText',b).onclick=()=>{const l=lines();if(!l.length){toast(PX.sel?'No words inside that box — it may be a picture. Try a snip.':'No words found on this page — it may be scanned. Try a snip.');return}
+    if((S.curA.title||S.curA.items)&&confirm('Start a NEW work page with these words?\n\nOK = new page · Cancel = add them to the page you have open')){const keep=S.curA.opts;S.curA=blankAdapt();S.curA.opts=keep}
+    let add=l;if(!S.curA.title){S.curA.title=l[0];add=l.slice(1)}
+    add=add.map(x=>x.replace(/^\(?(\d{1,2}|[a-hA-H])[.)]\s+/,''));
+    S.curA.items=(S.curA.items?S.curA.items.replace(/\s+$/,'')+'\n':'')+add.join('\n');note();
+    if(S.tab!=='adapt')showTab('adapt');fillAdapt();changedA();closeModal();toast('Added '+l.length+' line'+(l.length===1?'':'s')+'. Tidy them up in Items.')};
+  $('#pxItem',b).onclick=()=>{const u=snip();if(!u)return;S.snips=S.snips||{};const id=uid();S.snips[id]=u;
+    S.curA.items=(S.curA.items?S.curA.items.replace(/\s+$/,'')+'\n':'')+'img:snip:'+id;note();fillAdapt();changedA();PX.sel=null;drawSel();toast('Added to Items ✓ (snip more, or close)')};
+  $('#pxStep',b).onclick=()=>{const u=snip();if(!u)return;S.curD.steps=(S.curD.steps||[]).filter(x=>(x.text||'').trim()||x.icon);S.curD.steps.push({icon:u,text:''});save();PX.sel=null;drawSel();toast('Added a step to Visual Directions ✓')};
+  $('#pxBank',b).onclick=()=>{const u=snip();if(!u)return;const w=(prompt('What word should show this picture? (It appears anywhere that word is used.)','')||'').trim();if(!w)return;S.icons.push({w,i:u});save();PX.sel=null;drawSel();toast('Added “'+w+'” to your picture bank ✓')};
+
+  if(src)load(src);
+}
+window.openPdfImport=openPdfImport;
+const _modal=window.modal;window.modal=function(h){const m=document.querySelector('.mbox');if(m)m.classList.remove('px-big');return _modal(h)};
+
+/* button in Adapt Work */
+const row=$('#aNew')&&$('#aNew').parentElement;
+if(row&&!$('#aPdf')){row.insertAdjacentHTML('beforeend','<button id="aPdf" title="Pull words or pictures out of a PDF">📄 From a PDF</button>');$('#aPdf').onclick=()=>openPdfImport(null)}
+
+/* hand-off from the Lesson Plan Library (✂️ Adapt) */
+if(location.hash==='#pdf-in'){
+  history.replaceState(null,'',location.pathname+location.search);
+  const okOrigin=o=>/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(o);
+  let got=false;
+  window.addEventListener('message',e=>{if(!okOrigin(e.origin))return;const d=e.data||{};
+    if(d.type==='adapt-pdf'){got=true;showTab('adapt');openPdfImport({name:d.name,mime:d.mime,bytes:b64bytes(d.b64),from:d.from||'Lesson Plan Library',link:d.link||''})}
+    else if(d.type==='adapt-pdf-error'){got=true;showTab('adapt');modal(`<h2>That file couldn't come over</h2><p><b>${esc(d.name||'')}</b></p><p class="hint">${esc(d.why||'')}</p><p>Open the link, download the PDF, then use <b>📄 From a PDF</b>.</p>${/^https?:/.test(d.link||'')?`<p><a href="${esc(d.link)}" target="_blank" rel="noopener">Open the file ↗</a></p>`:''}`)}});
+  if(window.opener){toast('Getting the file from your Lesson Plan Library…');let n=0;const ping=()=>{if(got||n++>40)return clearInterval(t);try{window.opener.postMessage({type:'adapt-ready'},'*')}catch(x){}};const t=setInterval(ping,500);ping()}
+}
+})();
+</script>
+<!-- ===================== PDF IMPORT ADD-ON (end) ===================== -->
 </body>
 </html>
