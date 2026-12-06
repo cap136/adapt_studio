@@ -120,6 +120,35 @@ mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
 .m-circle .ch{padding:.15em .45em}
 .w-break{break-inside:avoid;margin-top:.4em;text-align:center;border:2px dashed #c9a400;border-radius:12px;padding:.3em;background:#fffbe6;font-size:.6em}
 .empty-msg{opacity:.5;text-align:center;padding:2em;font-size:.8em}
+.ch.cue-hi,.sc-ch.cue-hi{background:#fff3a3;outline:3px solid #e0b800;border-radius:10px}
+.sc-ch.cue-hi{color:inherit}
+.ch.cue-dot::after,.sc-ch.cue-dot::after{content:'';display:inline-block;width:.4em;height:.4em;border-radius:50%;background:#e0b800;margin-left:.3em;vertical-align:super}
+.r-letters{display:flex;gap:.25em;margin:.45em 0 0 1.9em;flex-wrap:wrap}
+.r-letters span{width:1.5em;height:1.8em;border:2px solid #555;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.1em}
+.r-letters span.tr{color:transparent;-webkit-text-stroke:1.2px #8a8f99}
+.r-letters span.gap{border:none;width:.6em}
+.sort{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6em;margin:.5em 0 0}
+.scat{border:3px solid var(--c);border-radius:12px;overflow:hidden;background:#fff}
+.scat-h{background:var(--c);color:#fff;font-weight:700;padding:.25em .5em;text-align:center}
+.scat-drop{padding:.35em;display:flex;flex-wrap:wrap;gap:.3em;align-content:flex-start}
+.scat-drop .r-line{width:100%}
+.tiles{display:flex;flex-wrap:wrap;margin-top:.8em;border-top:2px dashed #999;padding-top:.5em}
+.tiles .lab{width:100%;font-size:.65em;opacity:.75;margin-bottom:.3em}
+.tile{border:2px dashed #888;padding:.35em .8em;margin:-1px 0 0 -1px;background:#fff;display:inline-flex;align-items:center}
+.w-bank .tile,#scBody .tile{border-style:solid;border-radius:8px;margin:0}
+.tile.t-full{background:var(--l);border-color:var(--c)}
+.tile.t-dot::before{content:'';display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--c);margin-right:.4em}
+#scBody .tile{cursor:pointer;font-size:1.1em;padding:.5em 1em}
+#scBody .tile.sel{outline:4px solid var(--accent)}
+#scBody .scat{cursor:pointer}#scBody .scat-drop{min-height:3.5em}
+.sc-tiles{display:flex;flex-wrap:wrap;gap:.5em;margin-top:1em}
+.mcard{display:flex;gap:.6em;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:.5em .7em;margin:.35em 0;cursor:pointer}
+.mcard b{display:block}.mcard input{margin-top:.25em;width:1.1em;height:1.1em;accent-color:var(--accent)}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.35em .8em}
+.lvgrid label{display:flex;align-items:center;gap:.4em;font-size:.9em}.lvgrid select{width:auto;padding:.25em .4em}
+#aAuto{font-size:.85em;margin-top:.3em;color:var(--accent);font-weight:700}
+#camVid{width:100%;border-radius:12px;background:#000;max-height:55vh}
+.cam-strip{display:flex;gap:.4em;flex-wrap:wrap;margin-top:.5em}.cam-strip img{height:60px;border-radius:8px}
 
 /* ============ VISUAL DIRECTIONS ============ */
 .dirs{color:#1d1d1d}
@@ -204,11 +233,12 @@ mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
       <div class="fld"><label>Title</label><input id="aTitle" type="text"></div>
       <div class="fld"><label>Directions <small>one step per line · pictures added from your icon bank</small></label><textarea id="aDirs" rows="3"></textarea></div>
       <div class="fld"><label>Items <small>one per line</small></label><textarea id="aItems" rows="8"></textarea>
-        <div class="hint">Choices go after <code>|</code> split with <code>;</code> and a <code>*</code> marks the right one: <code>2 + 3 = ? | 4; *5; 7</code><br>Add a picture anywhere: <code>img:https://link-to-picture.png</code></div></div>
+        <div class="hint">Choices go after <code>|</code> split with <code>;</code> and a <code>*</code> marks the right one: <code>2 + 3 = ? | 4; *5; 7</code><br>Add a picture anywhere: <code>img:https://link-to-picture.png</code><br>Sorting: <code>sort: Animals = dog, cat, cow; Food = apple, pizza, bread</code></div></div>
       <div class="fld"><label>Word bank <small>commas</small></label><input id="aBank" type="text"></div>
       <div class="fld"><label>Tags</label><div id="aTags"></div></div>
       <h3>Adapt it</h3>
-      <div class="fld"><label>Student profile</label><div class="row"><select id="aProfile"></select><button id="aToProfile" class="sm" title="Save these adaptations to a profile">↪ Save to profile</button></div></div>
+      <div class="fld"><label>Skill area (ABLLS-R)</label><div class="row"><select id="aDomain"></select><button id="aMenu" class="sm pri">🎯 Adapt menu</button></div></div>
+      <div class="fld"><label>Student profile</label><div class="row"><select id="aProfile"></select><button id="aToProfile" class="sm" title="Save these adaptations to a profile">↪ Save to profile</button></div><div id="aAuto"></div></div>
       <div id="aOpts"></div>
     </aside>
     <div class="stage">
@@ -232,7 +262,7 @@ mark{background:#ffe066;padding:0 .12em;border-radius:3px;color:inherit}
       <div class="row"><button id="dNew">＋ New</button><button id="dDup">⧉ Copy</button><button id="dSave" class="pri">💾 Save to Library</button></div>
       <div class="fld"><label>Title</label><input id="dTitle" type="text"></div>
       <div class="fld"><label>Start from a template</label><select id="dTpl"></select></div>
-      <div class="fld"><label>Steps <small>tap a picture to change it</small></label><div id="dSteps"></div><button id="dAdd">＋ Add step</button></div>
+      <div class="fld"><label>Steps <small>tap a picture to change it</small></label><div id="dSteps"></div><div class="row"><button id="dAdd">＋ Add step</button><button id="dSnap">📸 Snap steps</button></div></div>
       <div class="fld"><label>Tags</label><div id="dTags"></div></div>
       <h3>Layout</h3>
       <div id="dOpts"></div>
@@ -332,23 +362,73 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const clone=o=>JSON.parse(JSON.stringify(o));
 
-const ADAPT_OPTS={size:'M',perPage:0,response:'write',space:'M',maxChoices:0,spacing:'normal',font:'atkinson',overlay:'none',highlight:'',dirIcons:true,repeatDirs:true,wordBank:true,numbers:true,boxes:true,checks:false,nameLine:true,breakCard:false};
+const ADAPT_OPTS={answerCue:'none',sortColor:'header',letterHint:'first',autoHL:false,size:'M',perPage:0,response:'write',space:'M',maxChoices:0,spacing:'normal',font:'atkinson',overlay:'none',highlight:'',dirIcons:true,repeatDirs:true,wordBank:true,numbers:true,boxes:true,checks:false,nameLine:true,breakCard:false};
 const DIR_OPTS={layout:'list',size:'M',textPos:'below',font:'atkinson',numbers:true,checks:true};
 const FONTS=[['atkinson','Clear'],['lexend','Lexend'],['comic','Comic'],['andika','Print a']];
 const ADAPT_UI=[
  ['size','Text size','seg',[['S','Small'],['M','Medium'],['L','Large'],['XL','X-Large']]],
  ['perPage','Items per page','seg',[[0,'All'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[6,'6']]],
- ['response','Answer by','seg',[['write','Write'],['circle','Circle'],['check','Check box'],['point','Point / touch'],['trace','Trace']]],
+ ['response','Answer by','seg',[['write','Write'],['circle','Circle'],['check','Check box'],['point','Point / touch'],['trace','Trace'],['letters','Letter boxes']]],
+ ['answerCue','Answer cue','seg',[['none','None'],['dot','Small dot'],['highlight','Highlight answer']]],
+ ['sortColor','Sorting colors','seg',[['full','Words match group'],['dot','Color dot'],['header','Groups only'],['off','No color']]],
+ ['letterHint','Letter boxes show','seg',[['all','All (trace)'],['first','First letter'],['none','Blank']]],
  ['space','Answer space','seg',[['S','Small'],['M','Medium'],['L','Large']]],
  ['maxChoices','Choices shown','seg',[[0,'All'],[2,'2'],[3,'3'],[4,'4']]],
  ['spacing','Spacing','seg',[['normal','Normal'],['wide','Wide']]],
  ['font','Font','seg',FONTS],
  ['overlay','Paper color','seg',[['none','White'],['cream','Cream'],['blue','Blue'],['yellow','Yellow'],['green','Green']]],
- ['highlight','Highlight words (commas)','text'],
+ ['highlight','Highlight words (commas)','text'],['autoHL','Auto-highlight key words (wh- words, more/less, group names)','chk'],
  ['dirIcons','Pictures on directions','chk'],['repeatDirs','Repeat directions on every page','chk'],['wordBank','Show word bank','chk'],
  ['numbers','Number items','chk'],['boxes','Box around each item','chk'],['checks','“Done” box on each item','chk'],
  ['nameLine','Name & date line','chk'],['breakCard','Break reminder between pages','chk']
 ];
+/* ---------- ABLLS-R adapt menu (levels follow Goal Clusters: Objective 1 / 2 / 3) ---------- */
+const CARDS={
+ xl:['Extra-large print','Bigger text, less on the page.',{size:'XL'}],lg:['Large print','',{size:'L'}],md:['Regular print','',{size:'M'}],
+ pp1:['1 item per page','One task at a time lowers visual load.',{perPage:1}],pp2:['2 items per page','',{perPage:2}],pp3:['3 items per page','',{perPage:3}],ppAll:['All items on the page','',{perPage:0}],
+ f2:['Field of 2','Two choices, like early receptive ID (C10–C12).',{maxChoices:2}],f3:['Field of 3','',{maxChoices:3}],f4:['Field of 4','',{maxChoices:4}],fAll:['Full field','All choices shown.',{maxChoices:0}],
+ cueHi:['Errorless: answer highlighted','The right answer is highlighted, so every practice is correct practice.',{answerCue:'highlight'}],
+ cueDot:['Faded cue: small dot','A small dot marks the answer, less help than a highlight.',{answerCue:'dot'}],
+ cueNone:['No answer cue','Shows what the student can do independently.',{answerCue:'none'}],
+ sFull:['Errorless sorting colors','Every word is colored to match its group (B8, B17).',{sortColor:'full'}],
+ sDot:['Color-dot sorting','Words get a small colored dot, a faded color prompt.',{sortColor:'dot'}],
+ sHead:['Group colors only','Groups are colored, words are plain.',{sortColor:'header'}],
+ sOff:['No sorting colors','',{sortColor:'off'}],
+ rPoint:['Point / touch or cut and glue','No writing: big choice cards to point to; sorting words to cut and glue.',{response:'point'}],
+ rCircle:['Circle the answer','',{response:'circle'}],
+ rTrace:['Trace the answer','Dotted answer to trace (pre-writing, S).',{response:'trace'}],
+ rL1:['Letter boxes: all letters dotted','Trace inside the boxes.',{response:'letters',letterHint:'all'}],
+ rL2:['Letter boxes: first letter given','',{response:'letters',letterHint:'first'}],
+ rL3:['Letter boxes: blank','Shows only how many letters.',{response:'letters',letterHint:'none'}],
+ rWrite:['Write the answer','',{response:'write'}],
+ spL:['Large answer space','',{space:'L'}],spM:['Medium answer space','',{space:'M'}],
+ bank:['Word bank','',{wordBank:true}],noBank:['No word bank','',{wordBank:false}],
+ auto:['Auto-highlight key words','Highlights wh- words, more/less, same/different and group names.',{autoHL:true}],
+ icons:['Picture directions on every page','',{dirIcons:true,repeatDirs:true}],
+ wide:['Wide spacing','',{spacing:'wide'}],
+ boxes:['Box around each item','',{boxes:true}],
+ checks:['Done box on each item','Self-monitoring for independent work (N).',{checks:true}],noChecks:['No done boxes','',{checks:false}],
+ brk:['Break reminder between pages','',{breakCard:true}],noBrk:['No break reminders','',{breakCard:false}]
+};
+const LEVELS=[['1','Emerging','Objective 1 · first step: errorless, big supports'],['2','Building','Objective 2: prompts fading'],['3','Independent','Objective 3: close to grade-level format']];
+const ABLLS_MENU={
+ B:['Visual Performance','matching, sorting, patterns',[['xl','pp1','f2','sFull','cueHi','rPoint','icons','boxes'],['lg','pp2','f3','sDot','cueDot','rPoint','icons'],['md','ppAll','fAll','sHead','cueNone','rCircle']]],
+ C:['Receptive Language','find by name, feature, function, class',[['xl','pp1','f2','cueHi','rPoint','icons','auto','sFull'],['lg','pp3','f3','cueDot','rCircle','icons','auto','sDot'],['md','ppAll','fAll','cueNone','rCircle','sHead']]],
+ G:['Labeling','naming pictures, actions, features',[['xl','pp2','f2','cueHi','rCircle','bank'],['lg','pp3','f3','cueDot','rL2','bank'],['md','ppAll','cueNone','rWrite','noBank']]],
+ H:['Intraverbal','fill-ins, wh- questions, categories',[['lg','pp2','f2','cueHi','rCircle','auto','bank','sFull'],['lg','pp3','f3','cueDot','rCircle','auto','bank','sDot'],['md','ppAll','cueNone','rWrite','auto','noBank','sOff']]],
+ Q:['Reading','letters, sight words, comprehension',[['xl','wide','pp1','f2','cueHi','rPoint','auto'],['lg','wide','pp3','f3','cueDot','rCircle','auto','bank'],['md','ppAll','f4','cueNone','rWrite']]],
+ R:['Math','counting, numbers, adding, money, time',[['xl','pp1','f2','cueHi','rPoint','boxes','icons'],['lg','pp3','f3','cueDot','rCircle','boxes','auto'],['md','ppAll','fAll','cueNone','rWrite']]],
+ S:['Writing','tracing, copying, writing words',[['xl','pp2','rTrace','spL','wide'],['lg','pp3','rL2','spL'],['md','ppAll','rWrite','spM']]],
+ T:['Spelling','spelling names and words',[['xl','pp2','rL1','bank'],['lg','pp3','rL2','bank'],['md','ppAll','rL3','noBank']]],
+ Z:['Fine Motor','grasp, cutting, coloring, tracing',[['xl','pp1','rPoint','spL','boxes'],['lg','pp2','rCircle','spL'],['md','ppAll','rWrite','spM']]],
+ N:['Classroom Routines','working on own, finishing tasks',[['pp1','checks','brk','icons','boxes'],['pp3','checks','icons','noBrk'],['ppAll','noChecks','noBrk']]]
+};
+const levelSet=(d,l)=>Object.assign({},...((ABLLS_MENU[d]||[])[2]?.[l-1]||[]).map(id=>CARDS[id][2]));
+const pctLevel=p=>p===''||isNaN(p)?'':(+p<40?1:+p<80?2:3);
+function optsFor(doc,p){const o={...ADAPT_OPTS,...clone(p.opts||{})};const l=(p.levels||{})[doc.domain];if(l)Object.assign(o,levelSet(doc.domain,+l));return o}
+const AUTO_WORDS=['who','what','where','when','why','how','which','not','more','less','most','least','fewer','same','different','first','next','last','before','after','bigger','smaller','all','none','equal','total','plus','minus'];
+const PAL=[['#3f6fb5','#dce8f8'],['#e07b1f','#fde5cf'],['#3d9a4f','#dbf0de'],['#c8404c','#f9d9dc'],['#8a5aa6','#ecdff4'],['#b99300','#fbf1c4']];
+function seedShuffle(arr,seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);const a=arr.slice();for(let i=a.length-1;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const DIR_UI=[
  ['layout','Layout','seg',[['list','List'],['strip','Strip'],['grid','Grid'],['firstthen','First-Then'],['one','One at a time'],['cards','Cut-out cards']]],
  ['size','Size','seg',[['S','Small'],['M','Medium'],['L','Large']]],
@@ -369,7 +449,7 @@ const DIR_TEMPLATES=[
 const EXTRA_EMOJI='😀 😊 😢 😡 😴 🤔 👍 👎 👋 ✋ 🙌 👏 🧠 ❤️ ⭐ 🌟 ✅ ❌ ⚠️ 🛑 🟢 🔴 🟡 🔵 ⏰ 📅 🏫 🏠 🚌 🚗 🍽️ 🥪 🥤 🧃 🎵 🎧 📚 📝 🧩 🎲 🧸 ⚽ 🏀 🛝 🌳 ☀️ 🌧️ ❄️ 🧥 👟 🎒 🧻 🚽 🪥 💤 🔇 🔊 👩‍🏫 👨‍🏫 💬 ✨ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣'.split(' ');
 
 function blankAdapt(sample){
-  const d={id:null,type:'adapt',title:'',directions:'',items:'',wordBank:'',tags:[],profileId:'',opts:{...ADAPT_OPTS,font:(S&&S.settings.font)||'atkinson'}};
+  const d={id:null,type:'adapt',domain:'',title:'',directions:'',items:'',wordBank:'',tags:[],profileId:'',opts:{...ADAPT_OPTS,font:(S&&S.settings.font)||'atkinson'}};
   if(sample)Object.assign(d,{title:'Adding Within 10',directions:'Read each problem.\nCircle the answer.\nCheck your work.',items:'2 + 3 = ? | 4; *5; 7; 8\n1 + 6 = ? | *7; 5; 9; 3\n4 + 4 = ? | 6; 9; *8; 2\n5 + 2 = ? | 3; *7; 10; 6\n3 + 0 = ? | *3; 0; 30; 4\n6 + 3 = ? | 8; 10; *9; 5',tags:['math'],opts:{...ADAPT_OPTS,response:'circle'}});
   return d;
 }
@@ -398,7 +478,7 @@ function save(){clearTimeout(saveT);$('#saved').textContent='Saving…';saveT=se
 /* ---------- helpers ---------- */
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.add('hide'),2800)}
 function modal(html){$('#mBody').innerHTML=html;$('#modal').classList.remove('hide');return $('#mBody')}
-function closeModal(){$('#modal').classList.add('hide')}
+function closeModal(){if(window._camStop)window._camStop();$('#modal').classList.add('hide')}
 const isImg=v=>/^(https?:|data:)/.test(v||'');
 function iconHTML(ic,cls=''){if(!ic)return'';return isImg(ic)?`<img class="${cls}" src="${esc(ic)}" alt="">`:`<span class="${cls}">${esc(ic)}</span>`}
 function iconFor(text){
@@ -412,7 +492,11 @@ function rich(s,hl=[]){
     let h=esc(p);hl.forEach(w=>{h=h.replace(new RegExp('(^|[^\\w])('+reEsc(esc(w))+')(?=[^\\w]|$)','gi'),'$1<mark>$2</mark>')});return h;
   }).join('');
 }
-function parseItems(t){return String(t||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const ix=l.indexOf('|');const q=ix<0?l:l.slice(0,ix);const c=ix<0?'':l.slice(ix+1);
+function parseItems(t){return String(t||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+  const sm=l.match(/^sort\s*:\s*(.*)$/i);
+  if(sm){const groups=sm[1].split(';').map(g=>{const k=g.search(/[=:]/);return k<0?null:{name:g.slice(0,k).trim(),words:g.slice(k+1).split(',').map(w=>w.trim()).filter(Boolean)}}).filter(g=>g&&g.name);
+    return{q:'Sort into the groups.',choices:[],sort:groups,raw:l}}
+  const ix=l.indexOf('|');const q=ix<0?l:l.slice(0,ix);const c=ix<0?'':l.slice(ix+1);
   return{q:q.trim(),choices:c.split(';').map(x=>x.trim()).filter(Boolean).map(x=>({t:x.replace(/^\*/,'').trim(),ok:x.startsWith('*')}))}})}
 function reduceChoices(ch,max){if(!max||ch.length<=max)return ch;const keep=new Set(ch.filter(c=>c.ok));for(const c of ch){if(keep.size>=max)break;keep.add(c)}return ch.filter(c=>keep.has(c))}
 function fileToIcon(file,cb){const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const m=260,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);let u=c.toDataURL('image/webp',.85);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/png');cb(u)};img.src=r.result};r.readAsDataURL(file)}
@@ -442,11 +526,26 @@ function tagPicker(el,doc,onChange){
 }
 
 /* ===================== RENDER: adapted work ===================== */
+function getHL(o,items){let hl=String(o.highlight||'').split(',').map(s=>s.trim()).filter(Boolean);
+  if(o.autoHL){hl=hl.concat(AUTO_WORDS);items.forEach(it=>(it.sort||[]).forEach(g=>hl.push(g.name)))}return[...new Set(hl)]}
+function sortWords(it){return seedShuffle(it.sort.flatMap((g,gi)=>g.words.map(w=>({w,gi}))),it.raw)}
+const sortCol=(o,gi)=>o.sortColor==='off'?['#555','#f2f2f2']:PAL[gi%PAL.length];
+function tileHTML(x,o,hl,extra=''){const[c,l]=sortCol(o,x.gi);const cls=o.sortColor==='full'?'t-full':o.sortColor==='dot'?'t-dot':'';return `<span class="tile ${cls} ${extra}" style="--c:${c};--l:${l}">${rich(x.w,hl)}</span>`}
+function renderSort(it,n,o,hl){
+  const words=sortWords(it);const sp={S:2,M:3,L:4}[o.space]||3;const write=o.response==='write';
+  const cats=`<div class="sort">${it.sort.map((g,gi)=>`<div class="scat" style="--c:${sortCol(o,gi)[0]}"><div class="scat-h">${rich(g.name,hl)}</div><div class="scat-drop" style="min-height:${write?g.words.length*1.9:sp*1.6}em">${write?g.words.map(()=>'<div class="r-line"></div>').join(''):''}</div></div>`).join('')}</div>`;
+  const bank=write?`<div class="w-bank"><b>Words to sort</b>${words.map(x=>tileHTML(x,o,hl)).join('')}</div>`:`<div class="tiles"><span class="lab">✂️ Cut out the words and glue each one in its group</span>${words.map(x=>tileHTML(x,o,hl)).join('')}</div>`;
+  return `<div class="item ${o.boxes?'boxed':''}">${o.checks?'<i class="bx done-bx"></i>':''}<div class="q">${o.numbers?`<b class="num">${n}.</b>`:''}<span>${rich(it.q,hl)}</span></div>${write?bank+cats:cats+bank}</div>`;
+}
+function cueCls(c,o){return c.ok?(o.answerCue==='highlight'?' cue-hi':o.answerCue==='dot'?' cue-dot':''):''}
 function renderItem(it,n,o,hl){
+  if(it.sort)return renderSort(it,n,o,hl);
   const ch=reduceChoices(it.choices,+o.maxChoices);const sp={S:1,M:2,L:3}[o.space]||2;let resp='';
-  if(o.response==='trace'){const t=(it.choices.find(c=>c.ok)||{}).t||it.q;resp=`<div class="r-trace">${esc(t)}</div>`}
+  const ans=(it.choices.find(c=>c.ok)||(it.choices.length===1?it.choices[0]:null)||{}).t;
+  if(o.response==='letters'&&ans){resp=`<div class="r-letters">${[...ans].map((c,k)=>c===' '?'<span class="gap"></span>':`<span class="${o.letterHint==='all'?'tr':''}">${o.letterHint==='all'||(o.letterHint==='first'&&k===0)?esc(c):''}</span>`).join('')}</div>`}
+  else if(o.response==='trace'){const t=(it.choices.find(c=>c.ok)||{}).t||it.q;resp=`<div class="r-trace">${esc(t)}</div>`}
   else if(ch.length){const m=['check','point'].includes(o.response)?o.response:'circle';
-    resp=`<div class="r-choices m-${m}">${ch.map(c=>`<span class="ch">${m==='check'?'<i class="bx"></i>':''}${rich(c.t,hl)}</span>`).join('')}</div>`}
+    resp=`<div class="r-choices m-${m}">${ch.map(c=>`<span class="ch${cueCls(c,o)}">${m==='check'?'<i class="bx"></i>':''}${rich(c.t,hl)}</span>`).join('')}</div>`}
   else if(o.response==='point'||o.response==='check')resp=`<div class="r-box" style="height:${sp*2}em"></div>`;
   else resp=Array.from({length:sp},()=>'<div class="r-line"></div>').join('');
   return `<div class="item ${o.boxes?'boxed':''}">${o.checks?'<i class="bx done-bx"></i>':''}<div class="q">${o.numbers?`<b class="num">${n}.</b>`:''}<span>${rich(it.q,hl)}</span></div>${resp}</div>`;
@@ -455,7 +554,7 @@ function renderWork(doc,opts,label=''){
   const o={...ADAPT_OPTS,...opts};const items=parseItems(doc.items);
   const per=+o.perPage||items.length||1;const chunks=[];
   for(let i=0;i<Math.max(items.length,1);i+=per)chunks.push(items.slice(i,i+per));
-  const hl=String(o.highlight||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const hl=getHL(o,items);
   const dirs=String(doc.directions||'').split('\n').map(s=>s.trim()).filter(Boolean);
   const bank=String(doc.wordBank||'').split(',').map(s=>s.trim()).filter(Boolean);
   let n=0;
@@ -505,14 +604,18 @@ function changedA(){save();renderA()}
 function profileOptions(sel){return `<option value="">— Custom (no profile) —</option>`+S.profiles.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.name)}${p.label?` (${esc(p.label)})`:''}</option>`).join('')}
 function fillAdapt(){
   Object.entries(aMap).forEach(([id,k])=>$('#'+id).value=S.curA[k]||'');
-  $('#aProfile').innerHTML=profileOptions(S.curA.profileId);
+  $('#aProfile').innerHTML=profileOptions(S.curA.profileId);$('#aDomain').value=S.curA.domain||'';autoNote();
   $('#aOpts').sync();$('#aTags').draw();renderA();
 }
 function initAdapt(){
   Object.entries(aMap).forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{S.curA[k]=e.target.value;changedA()}));
   buildOpts($('#aOpts'),ADAPT_UI,()=>S.curA.opts,(k,v)=>{S.curA.opts[k]=v;changedA()});
   tagPicker($('#aTags'),()=>S.curA,save);
-  $('#aProfile').onchange=e=>{const p=S.profiles.find(x=>x.id===e.target.value);S.curA.profileId=e.target.value;if(p)S.curA.opts={...ADAPT_OPTS,...clone(p.opts)};$('#aOpts').sync();changedA()};
+  $('#aDomain').innerHTML='<option value="">— Not set —</option>'+Object.entries(ABLLS_MENU).map(([k,v])=>`<option value="${k}">${k} · ${v[0]} (${v[1]})</option>`).join('');
+  const reapply=()=>{const p=S.profiles.find(x=>x.id===S.curA.profileId);if(p)S.curA.opts=optsFor(S.curA,p);$('#aOpts').sync();autoNote();changedA()};
+  $('#aDomain').onchange=e=>{S.curA.domain=e.target.value;reapply()};
+  $('#aProfile').onchange=e=>{S.curA.profileId=e.target.value;reapply()};
+  $('#aMenu').onclick=()=>abllsMenu();
   $('#aToProfile').onclick=()=>{let p=S.profiles.find(x=>x.id===S.curA.profileId);
     if(p){if(!confirm(`Update the “${p.name}” profile with these adaptations?`))return;p.opts=clone(S.curA.opts)}
     else{const name=prompt('Name for the new profile (initials or a nickname):');if(!name)return;p={id:uid(),name,label:name.slice(0,3).toUpperCase(),notes:'',opts:clone(S.curA.opts)};S.profiles.push(p);S.curA.profileId=p.id}
@@ -526,12 +629,34 @@ function initAdapt(){
   $('#aShare').onclick=()=>shareModal(S.curA);
   $('#aLive').onchange=e=>{$('#aPreview').contentEditable=e.target.checked;$('#aNote').classList.toggle('hide',!e.target.checked);if(!e.target.checked){$('#aPreview').innerHTML=renderWork(S.curA,S.curA.opts)}};
 }
+function autoNote(){const p=S.profiles.find(x=>x.id===S.curA.profileId);const d=S.curA.domain;const l=p&&d&&(p.levels||{})[d];
+  $('#aAuto').textContent=l?`🎯 Auto-adapted: ${p.name} is Level ${l} (${LEVELS[l-1][1]}) in ${ABLLS_MENU[d][0]}`:(p&&d?`${p.name} has no ${ABLLS_MENU[d][0]} level yet. Set it in 👤 Profiles.`:'')}
+function abllsMenu(target){
+  /* target: undefined = current work; or a profile object (save level to it) */
+  let dom=S.curA.domain||'B',lvl=1;
+  const draw=()=>{const set=ABLLS_MENU[dom][2][lvl-1];
+    b.innerHTML=`<h2>🎯 ABLLS-R adapt menu</h2><p class="hint" style="margin-top:0">Pick the skill area this work targets and the student's level. The recommended adaptations are checked. Uncheck anything you don't want, then apply.</p>
+    <div class="fld"><label>Skill area</label><div class="seg" id="mDom">${Object.entries(ABLLS_MENU).map(([k,v])=>`<button data-v="${k}" class="${k===dom?'on':''}" title="${v[1]}">${k} · ${v[0]}</button>`).join('')}</div></div>
+    <div class="fld"><label>Level</label><div class="seg" id="mLvl">${LEVELS.map(([n,t])=>`<button data-v="${n}" class="${+n===lvl?'on':''}">${n} · ${t}</button>`).join('')}</div>
+      <div class="hint">${LEVELS[lvl-1][2]}. Not sure? Domain score <input type="text" id="mPct" style="width:4.5em;display:inline-block;padding:.15em .4em" placeholder="%"> → under 40% = 1, 40–79% = 2, 80%+ = 3</div></div>
+    <div id="mCards">${set.map(id=>`<label class="mcard"><input type="checkbox" value="${id}" checked><span><b>${CARDS[id][0]}</b>${CARDS[id][1]?`<span class="hint">${CARDS[id][1]}</span>`:''}</span></label>`).join('')}</div>
+    <div class="row" style="margin-top:.9em"><button class="pri" id="mApply">✅ Apply to this work</button><select id="mProf" style="max-width:220px"><option value="">Save as a profile's level…</option>${S.profiles.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+    ${['B','C','H'].includes(dom)?'<button id="mSort">＋ Add a sorting example</button>':''}</div>`;
+    $('#mDom',b).onclick=e=>{const x=e.target.closest('button');if(x){dom=x.dataset.v;draw()}};
+    $('#mLvl',b).onclick=e=>{const x=e.target.closest('button');if(x){lvl=+x.dataset.v;draw()}};
+    $('#mPct',b).onchange=e=>{const l=pctLevel(e.target.value.replace('%','').trim());if(l){lvl=l;draw();toast(`Level ${l} suggested`)}};
+    $('#mApply',b).onclick=()=>{const ids=$$('#mCards input:checked',b).map(i=>i.value);Object.assign(S.curA.opts,...ids.map(id=>CARDS[id][2]));S.curA.domain=dom;closeModal();fillAdapt();save();toast('Adaptations applied ✓')};
+    $('#mProf',b).onchange=e=>{const p=S.profiles.find(x=>x.id===e.target.value);if(!p)return;p.levels={...(p.levels||{}),[dom]:lvl};S.curA.domain=dom;save();closeModal();if(S.curA.profileId===p.id)S.curA.opts=optsFor(S.curA,p);fillAdapt();toast(`${p.name}: Level ${lvl} in ${ABLLS_MENU[dom][0]} saved ✓`)};
+    const ms=$('#mSort',b);if(ms)ms.onclick=()=>{S.curA.items=(S.curA.items?S.curA.items.replace(/\s*$/,'\n'):'')+'sort: Animals = dog, cat, cow; Food = apple, pizza, bread';closeModal();fillAdapt();save()};
+  };
+  const b=modal('');draw();
+}
 function versionsModal(){
   const b=modal(`<h2>🖨️ Print versions</h2><p class="hint">Prints this work once for each profile you pick, labeled in the corner.</p>
    <label class="chk"><input type="checkbox" value="__cur" checked> Current settings (no label)</label>
-   ${S.profiles.map(p=>`<label class="chk"><input type="checkbox" value="${p.id}"> ${esc(p.name)} ${p.label?`<span class="badge">${esc(p.label)}</span>`:''}</label>`).join('')||'<p class="hint">No profiles yet — make some in 👤 Profiles.</p>'}
+   ${S.profiles.map(p=>`<label class="chk"><input type="checkbox" value="${p.id}"> ${esc(p.name)} ${p.label?`<span class="badge">${esc(p.label)}</span>`:''}${(p.levels||{})[S.curA.domain]?` <span class="badge">🎯 Level ${p.levels[S.curA.domain]}</span>`:''}</label>`).join('')||'<p class="hint">No profiles yet — make some in 👤 Profiles.</p>'}
    <div class="row" style="margin-top:1em"><button class="pri" id="vGo">🖨️ Print selected</button></div>`);
-  $('#vGo',b).onclick=()=>{const html=$$('input:checked',b).map(i=>{if(i.value==='__cur')return renderWork(S.curA,S.curA.opts);const p=S.profiles.find(x=>x.id===i.value);return renderWork(S.curA,p.opts,p.label||p.name)}).join('');closeModal();if(html)doPrint(html)};
+  $('#vGo',b).onclick=()=>{const html=$$('input:checked',b).map(i=>{if(i.value==='__cur')return renderWork(S.curA,S.curA.opts);const p=S.profiles.find(x=>x.id===i.value);const l=(p.levels||{})[S.curA.domain];return renderWork(S.curA,optsFor(S.curA,p),(p.label||p.name)+(l?` · ${S.curA.domain}${l}`:''))}).join('');closeModal();if(html)doPrint(html)};
 }
 
 /* ===================== DIRECTIONS TAB ===================== */
@@ -556,6 +681,7 @@ function initDir(){
     if(a==='up'&&i>0)[st[i-1],st[i]]=[st[i],st[i-1]];
     if(a==='down'&&i<st.length-1)[st[i+1],st[i]]=[st[i],st[i+1]];
     drawSteps();changedD()});
+  $('#dSnap').onclick=snapSteps;
   $('#dAdd').onclick=()=>{S.curD.steps.push({icon:'',text:''});drawSteps();$$('#dSteps input').pop().focus();save()};
   buildOpts($('#dOpts'),DIR_UI,()=>S.curD.opts,(k,v)=>{S.curD.opts[k]=v;changedD()});
   tagPicker($('#dTags'),()=>S.curD,save);
@@ -567,16 +693,33 @@ function initDir(){
   $('#dShare').onclick=()=>shareModal(S.curD);
   $('#dLive').onchange=e=>{$('#dPreview').contentEditable=e.target.checked;$('#dNote').classList.toggle('hide',!e.target.checked);if(!e.target.checked)$('#dPreview').innerHTML=dirPage(S.curD)};
 }
+function snapSteps(){
+  const b=modal(`<h2>📸 Snap steps</h2><p class="hint" style="margin-top:0">Take a picture of each step, in order. Each photo becomes a new step. Type the words for each step after you're done.</p>
+   <video id="camVid" autoplay playsinline muted></video>
+   <div class="row" style="margin-top:.6em"><button class="pri" id="camSnap">📸 Snap</button><button id="camFlip">🔄 Flip camera</button>
+   <label class="btn">🖼️ Phone camera / photo<input type="file" accept="image/*" capture="environment" id="camFile" hidden></label><button id="camDone">✅ Done</button></div>
+   <div class="cam-strip" id="camStrip"></div>`);
+  let facing='environment',stream=null;const vid=$('#camVid',b);
+  const stop=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null};window._camStop=()=>{stop();window._camStop=null};
+  const noCam=()=>{vid.classList.add('hide');$('#camSnap',b).classList.add('hide');$('#camFlip',b).classList.add('hide');toast('No live camera here. Use “Phone camera / photo”.')};
+  const start=async()=>{stop();if(!navigator.mediaDevices?.getUserMedia)return noCam();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});vid.srcObject=stream}catch(e){noCam()}};
+  const add=u=>{S.curD.steps=S.curD.steps.filter(x=>(x.text||'').trim()||x.icon);S.curD.steps.push({icon:u,text:''});$('#camStrip',b).insertAdjacentHTML('beforeend',`<img src="${u}" alt="">`);drawSteps();changedD()};
+  $('#camSnap',b).onclick=()=>{if(!vid.videoWidth)return;const m=320,sc=Math.min(1,m/Math.max(vid.videoWidth,vid.videoHeight));const c=document.createElement('canvas');c.width=Math.round(vid.videoWidth*sc);c.height=Math.round(vid.videoHeight*sc);c.getContext('2d').drawImage(vid,0,0,c.width,c.height);let u=c.toDataURL('image/webp',.82);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',.82);add(u);vid.animate([{opacity:.2},{opacity:1}],{duration:250})};
+  $('#camFlip',b).onclick=()=>{facing=facing==='environment'?'user':'environment';start()};
+  $('#camFile',b).onchange=e=>{[...e.target.files].forEach(f=>fileToIcon(f,add));e.target.value=''};
+  $('#camDone',b).onclick=()=>{closeModal();const empty=$$('#dSteps input').find(i=>!i.value);if(empty)empty.focus()};
+  start();
+}
 function openPicker(cur,cb){
   const b=modal(`<h2>Choose a picture</h2>
    <div class="row"><input type="text" id="pkIn" placeholder="Paste an emoji or a picture link" value="${cur&&!cur.startsWith('data:')?esc(cur):''}"><button id="pkUse" class="pri">Use</button></div>
-   <div class="row" style="margin-top:.5em"><label class="btn">📷 Upload a picture<input type="file" accept="image/*" id="pkFile" hidden></label><button id="pkAuto">✨ Match from the words</button></div>
+   <div class="row" style="margin-top:.5em"><label class="btn">📷 Upload a picture<input type="file" accept="image/*" id="pkFile" hidden></label><label class="btn">📸 Take a picture<input type="file" accept="image/*" capture="environment" id="pkCam" hidden></label><button id="pkAuto">✨ Match from the words</button></div>
    <h4>Your icon bank</h4><div class="pk-grid">${S.icons.filter(x=>x.i).map(x=>`<button data-ic="${esc(x.i)}" title="${esc(x.w)}">${iconHTML(x.i)}</button>`).join('')}</div>
    <h4>More</h4><div class="pk-grid">${EXTRA_EMOJI.map(e=>`<button data-ic="${e}">${e}</button>`).join('')}</div>`);
   const done=v=>{closeModal();cb(v)};
   $('#pkUse',b).onclick=()=>done($('#pkIn',b).value.trim());
   $('#pkAuto',b).onclick=()=>done('');
-  $('#pkFile',b).onchange=e=>{const f=e.target.files[0];if(f)fileToIcon(f,done)};
+  $('#pkFile',b).onchange=$('#pkCam',b).onchange=e=>{const f=e.target.files[0];if(f)fileToIcon(f,done)};
   $$('.pk-grid button',b).forEach(x=>x.onclick=()=>done(x.dataset.ic));
 }
 
@@ -623,16 +766,20 @@ function drawProfiles(){
   if(!p){ed.innerHTML='<p class="hint">Make a profile to save a set of adaptations (text size, chunking, answer type…) and reuse it on any work.</p>';return}
   ed.innerHTML=`<div class="row"><h2 style="margin:0;margin-right:auto">Edit profile</h2><button class="sm" id="pUse">📝 Use on current work</button><button class="sm" id="pDup">⧉ Copy</button><button class="sm" id="pDel">🗑️ Delete</button></div>
    <div class="row"><div class="fld" style="flex:2"><label>Name</label><input type="text" id="pName" value="${esc(p.name)}"></div><div class="fld" style="flex:1"><label>Corner label <small>e.g. initials</small></label><input type="text" id="pLabel" value="${esc(p.label||'')}"></div></div>
-   <div class="fld"><label>Notes</label><input type="text" id="pNotes" value="${esc(p.notes||'')}"></div><h3>Adaptations</h3><div id="pOpts"></div>`;
+   <div class="fld"><label>Notes</label><input type="text" id="pNotes" value="${esc(p.notes||'')}"></div>
+   <h3>🎯 ABLLS-R levels</h3><p class="hint" style="margin-top:0">When a worksheet's skill area is set, this profile's level for that area changes the adaptations automatically. Domain score: under 40% = 1 · 40–79% = 2 · 80%+ = 3.</p>
+   <div class="lvgrid" id="pLv">${Object.entries(ABLLS_MENU).map(([k,v])=>`<label><select data-d="${k}"><option value="">–</option>${LEVELS.map(([n,t])=>`<option value="${n}" ${String((p.levels||{})[k])===n?'selected':''}>${n} ${t}</option>`).join('')}</select>${k} · ${v[0]}</label>`).join('')}</div>
+   <h3>Base adaptations</h3><p class="hint" style="margin-top:0">Used for everything; a skill-area level changes only what it needs to.</p><div id="pOpts"></div>`;
+  $('#pLv').onchange=e=>{const d=e.target.dataset.d;if(!d)return;p.levels={...(p.levels||{})};if(e.target.value)p.levels[d]=+e.target.value;else delete p.levels[d];save()};
   ['Name','Label','Notes'].forEach(k=>$('#p'+k).oninput=e=>{p[k.toLowerCase()]=e.target.value;save();const c=$(`#pList .card[data-id="${p.id}"]`);if(c)c.innerHTML=`<b>${esc(p.name)}</b> ${p.label?`<span class="badge">${esc(p.label)}</span>`:''}<div class="hint">${esc(p.notes||'')}</div>`});
   buildOpts($('#pOpts'),ADAPT_UI,()=>p.opts,(k,v)=>{p.opts[k]=v;save()});
-  $('#pUse').onclick=()=>{S.curA.profileId=p.id;S.curA.opts={...ADAPT_OPTS,...clone(p.opts)};showTab('adapt')};
+  $('#pUse').onclick=()=>{S.curA.profileId=p.id;S.curA.opts=optsFor(S.curA,p);showTab('adapt')};
   $('#pDup').onclick=()=>{const c=clone(p);c.id=uid();c.name+=' (copy)';S.profiles.push(c);curP=c.id;save();drawProfiles()};
   $('#pDel').onclick=()=>{if(!confirm(`Delete the “${p.name}” profile?`))return;S.profiles=S.profiles.filter(x=>x.id!==p.id);if(S.curA.profileId===p.id)S.curA.profileId='';save();drawProfiles()};
 }
 function initProfiles(){
   $('#pList').onclick=e=>{const c=e.target.closest('.card');if(!c)return;curP=c.dataset.id;drawProfiles()};
-  $('#pAdd').onclick=()=>{const p={id:uid(),name:'New profile',label:'',notes:'',opts:{...ADAPT_OPTS}};S.profiles.push(p);curP=p.id;save();drawProfiles();$('#pName').select()};
+  $('#pAdd').onclick=()=>{const p={id:uid(),name:'New profile',label:'',notes:'',levels:{},opts:{...ADAPT_OPTS}};S.profiles.push(p);curP=p.id;save();drawProfiles();$('#pName').select()};
 }
 
 /* ===================== SETTINGS ===================== */
@@ -690,7 +837,7 @@ function handleHash(){
 
 /* ===================== SHOW ON SCREEN ===================== */
 let SC=null;
-function openScreen(doc){SC={doc,i:0,done:new Set(),ans:{}};$('#screen').classList.remove('hide');$('#scPinBox').classList.add('hide');drawScreen()}
+function openScreen(doc){SC={doc,i:0,done:new Set(),ans:{},sorts:{}};$('#screen').classList.remove('hide');$('#scPinBox').classList.add('hide');drawScreen()}
 function closeScreen(){SC=null;$('#screen').classList.add('hide');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 function drawScreen(){
   const d=SC.doc,body=$('#scBody');$('#scTitle').textContent=d.title||'';
@@ -700,15 +847,20 @@ function drawScreen(){
     body.innerHTML=renderDir({...d,title:'',opts:{...o,size:o.layout==='one'?'L':o.size}},{screen:true,done:SC.done,idx:SC.i})+(all?'<div class="sc-done" style="margin-top:1em">🎉 All done! 🎉</div>':'');
     return;
   }
-  const o={...ADAPT_OPTS,...d.opts};const items=parseItems(d.items);const hl=String(o.highlight||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const o={...ADAPT_OPTS,...d.opts};const items=parseItems(d.items);const hl=getHL(o,items);
   const dirs=String(d.directions||'').split('\n').map(s=>s.trim()).filter(Boolean);const bank=String(d.wordBank||'').split(',').map(s=>s.trim()).filter(Boolean);
   if(SC.i>=items.length){body.innerHTML=`<div class="sc-done">🎉 All done! 🎉<div class="sc-nav"><button data-nav="-1">◀ Back</button></div></div>`;return}
   const it=items[SC.i];const ch=reduceChoices(it.choices,+o.maxChoices);
+  let sortH='';
+  if(it.sort){const st=SC.sorts[SC.i]||(SC.sorts[SC.i]={sel:null,placed:{}});const words=sortWords(it);
+    sortH=`<div class="sort">${it.sort.map((g,gi)=>`<div class="scat" data-cat="${gi}" style="--c:${sortCol(o,gi)[0]}"><div class="scat-h">${rich(g.name,hl)}</div><div class="scat-drop">${words.map((x,k)=>st.placed[k]===gi?tileHTML(x,o,hl):'').join('')}</div></div>`).join('')}</div>
+     <div class="sc-tiles">${words.map((x,k)=>st.placed[k]===undefined?tileHTML(x,o,hl,(st.sel===k?'sel ':'')+'" data-t="'+k):'').join('')}</div>
+     ${Object.keys(st.placed).length===words.length?'<div class="sc-done" style="font-size:1.4em;padding:.5em">⭐ All sorted! ⭐</div>':'<p class="hint">Tap a word, then tap its group.</p>'}`}
   body.innerHTML=`<div class="sc-work f-${o.font} ${o.spacing==='wide'?'sp-wide':''}">
     ${dirs.length?`<div class="w-dirs">${dirs.map(x=>`<div class="w-dir">${o.dirIcons?iconHTML(iconFor(x)||'⭐','w-dico'):''}<span>${rich(x,hl)}</span></div>`).join('')}</div>`:''}
     ${o.wordBank&&bank.length?`<div class="w-bank"><b>Word bank</b>${bank.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}
     <div class="sc-q">${o.numbers?`<span>${SC.i+1}.</span>`:''}<span>${rich(it.q,hl)}</span></div>
-    ${ch.length?`<div class="sc-choices">${ch.map((c,k)=>`<button class="sc-ch ${SC.ans[SC.i]===k?'sel':''}" data-k="${k}">${rich(c.t,hl)}</button>`).join('')}</div>`:`<textarea class="sc-write" placeholder="Type your answer (or say it to your teacher)">${esc(SC.ans[SC.i]||'')}</textarea>`}
+    ${it.sort?sortH:ch.length?`<div class="sc-choices">${ch.map((c,k)=>`<button class="sc-ch${cueCls(c,o)} ${SC.ans[SC.i]===k?'sel':''}" data-k="${k}">${rich(c.t,hl)}</button>`).join('')}</div>`:`<textarea class="sc-write" placeholder="Type your answer (or say it to your teacher)">${esc(SC.ans[SC.i]||'')}</textarea>`}
     <div class="sc-nav"><button data-nav="-1" ${SC.i===0?'disabled':''}>◀ Back</button><span class="dots">${items.map((_,k)=>`<i class="${k===SC.i?'on':''}"></i>`).join('')}</span><button data-nav="1" class="pri">Next ▶</button></div></div>`;
 }
 function initScreen(){
@@ -716,6 +868,9 @@ function initScreen(){
     const nav=e.target.closest('[data-nav]');
     if(nav){SC.i=Math.max(0,SC.i+ +nav.dataset.nav);if(SC.doc.type==='dir')SC.i=Math.min(SC.i,dSteps(SC.doc).length-1);return drawScreen()}
     const c=e.target.closest('.sc-ch');if(c){SC.ans[SC.i]=+c.dataset.k;return drawScreen()}
+    const tl=e.target.closest('.tile[data-t]');if(tl){SC.sorts[SC.i].sel=+tl.dataset.t;return drawScreen()}
+    const cat=e.target.closest('.scat[data-cat]');if(cat&&SC.sorts[SC.i]&&SC.sorts[SC.i].sel!=null){const st=SC.sorts[SC.i];const it=parseItems(SC.doc.items)[SC.i];const w=sortWords(it)[st.sel];
+      if(w.gi===+cat.dataset.cat){st.placed[st.sel]=w.gi;st.sel=null}else toast('Try another group 🙂');return drawScreen()}
     const st=e.target.closest('.d-step');
     if(st&&SC.doc.type==='dir'){const i=+st.dataset.i;SC.done.has(i)?SC.done.delete(i):SC.done.add(i);
       const n=dSteps(SC.doc).length;if((SC.doc.opts||{}).layout==='one'&&SC.done.has(i)&&SC.i<n-1)setTimeout(()=>{SC.i++;drawScreen()},350);drawScreen()}
